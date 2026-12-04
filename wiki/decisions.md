@@ -1,0 +1,33 @@
+# Kararlar, varsayımlar ve açık sorular
+
+Karar verildiğinde tarih, karar sahibi, gerekçe ve etkilenen gereksinimler eklenir. Bir karar değişirse eski kayıt silinmez; yeni kararın neyin yerine geçtiği belirtilir. Bu başlangıç kaydı **4 Aralık 2026** tarihli kullanıcı isteğine dayanır.
+
+## Geçerli çalışma kararları
+
+| Kimlik | Karar | Dayanak / sahibi | Etki |
+| --- | --- | --- | --- |
+| D-001 | Şimdilik yalnız dokümantasyon; kod ve iskelet yok. | Kullanıcının açık talebi | Yeni açık talebe kadar uygulama başlatılmaz. |
+| D-002 | Proje bilgisi depodaki Markdown wiki’de tutulur. | Kullanıcı wiki istedi; depoda sürümleme uygulama tercihi | Bilgi aynı değişiklik içinde güncellenebilir; ayrı Wiki servisi kurulmaz. |
+| D-003 | LLMWiki ve ilgili Superpowers kullanımı zorunludur. | Kullanıcının açık talebi | [AI süreci](ai-workflow.md) ve AGENTS sözleşmesi uygulanır. |
+| D-004 | Geliştiriciler yalnız `dev` dalına push eder; merge yapmaz. | Kullanıcının açık talebi | Merge işi depo sorumlusundadır; teknik korumalar ayrıca uygulanır. |
+| D-005 | Asansör simülasyonu çalışma konusu kabul edilir. | Asistanın depo adından çıkardığı varsayım; kullanıcı onayı/resmi bildirim kanıtı değil | REQ-21 bu varsayıma bağlıdır. |
+| D-006 | Türkçe çalışma dokümanı, İngilizce video. | Doküman dili kullanıcı diline göre asistan tercihi; video dili PDF şartı | Teslim dokümanı için başka dil zorunluluğu görülmedi. |
+
+## Açık sorular ve kapanış kanıtı
+
+| Kimlik | Konu | Kim kapatacak? | Gerekli kanıt |
+| --- | --- | --- | --- |
+| Q-01 | Üç üyenin adı/GitHub hesabı, resmi grup ve temsilci kim? | Ekip/temsilci | Group Assignment doğrulaması ve güncel ekip tablosu |
+| Q-02 | Asansör konusu resmen bildirildi mi? | Temsilci | 12 Kasım tarihli konu bildirimi veya ders sistemindeki kayıt |
+| Q-03 | 10 Aralık tesliminin saati, kanalı ve güncel ek duyurusu var mı? | Temsilci | Ders sistemi kaydı; PDF saat belirtmiyor |
+| Q-04 | Hangi dil/sürüm, CLI veya GUI kullanılacak? | Üç üye | Açıklanabilirlik, süre ve araç erişimi gerekçeli karar |
+| Q-05 | En az üç olmak üzere hangi desenler gerçekten kullanılacak? | Üç üye | [Desen değerlendirmesi](patterns.md), problem ve trade-off gerekçesi |
+| Q-06 | Kat/asansör sayısı, zaman modeli, kapı/çağrı kuralları nedir? | Üç üye | Onaylı davranış ve uç durum senaryoları |
+| Q-07 | Verim hangi ölçütle değerlendirilecek; eşitlik nasıl bozulacak? | Yönlendirme görevinin sahibi | Ölçüm tanımı, karşılaştırma girdileri ve kabul ölçütü |
+| Q-08 | İlk commit, uzak `dev` ve teknik korumalar ne zaman kurulacak? | Depo sorumlusu | [Ayar kontrol kaydı](team-workflow.md); erişim modeli doğrulaması |
+| Q-09 | Projeyi benzer gruplardan ayıran özellik/tasarım ne? | Üç üye | Süreyi aşmayan özgünlük gerekçesi; REQ-19 |
+| Q-10 | Lisans, doküman teslim biçimi ve son video bağlantısı? | Depo sorumlusu/temsilci | Son teslim kaydı; lisans ve paylaşım kararı |
+
+Teknoloji veya mimari kararı henüz alınmadı. Bu soruların açık olması dokümantasyonun oluşturulmasını engellemez; geliştirme kapsamı belirlenirken ilgili sorular kapatılır.
+
+İlgili sayfalar: [Özet](overview.md), [gereksinimler](requirements.md), [ekip](team-workflow.md), [günlük](log.md).

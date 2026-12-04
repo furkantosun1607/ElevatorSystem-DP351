@@ -1,0 +1,59 @@
+# Gereksinimler ve izlenebilirlik
+
+Ana kaynak: [SRC-001 ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351.pdf). Aşağıdaki sayfa numaraları 3 sayfalık PDF’nin fiziksel sayfalarıdır. Her satır **[PDF]** şartıdır; alt bölümdeki senaryolar ayrıca **[ÖNERİ]** olarak işaretlenmiştir.
+
+## Resmi gereksinim matrisi
+
+| Kimlik | Gereksinim | Kaynak | Kabul kanıtı / kayıt yeri | Mevcut durum |
+| --- | --- | --- | --- | --- |
+| REQ-01 | Ekip üç kişidir; Group Assignment dosyasındaki gruplama esas alınır. | s. 1, 3 | Üye listesi ve resmi grup doğrulaması; [ekip](team-workflow.md) | Açık; grup dosyası yok |
+| REQ-02 | On seçenekten biri seçilir; seçimi yalnız temsilci bildirir. | s. 1 | Bildirim kaydı ve konu; [kararlar](decisions.md) | Asansör konusu varsayımı belgelendi; bildirim açık |
+| REQ-03 | En az üç tasarım deseni kullanılmalıdır. | s. 1-2 | Gerçek uygulama ve [desen eşlemesi](patterns.md) | Açık |
+| REQ-04 | Her desenin neden seçildiği ve hangi somut problemi çözdüğü açıklanır. | s. 2 | Uygulamayla tutarlı desen açıklaması | Açık |
+| REQ-05 | Alternatifler, tercih gerekçesi ve ek sınıf/dolaylılık/karmaşıklık gibi maliyetler tartışılır. | s. 2 | Desen başına trade-off değerlendirmesi | Yalnız ön değerlendirme var |
+| REQ-06 | Gerçek ihtiyaca yönelik amaç, açık kullanıcı etkileşimleri ve işlevler tanımlanır. | s. 2 | [Özet](overview.md), onaylı senaryolar, çalışan demo | Kapsam taslağı var |
+| REQ-07 | Proje özeti, amaç ve kullanılan desenlerin ayrıntılı açıklaması sunulur. | s. 2 | Son tasarım dokümanı | Doküman başlangıcı var |
+| REQ-08 | Sistemin genel yapısını gösteren bir UML sınıf diyagramı sunulur. | s. 2 | Gerçek sınıflarla tutarlı genel diyagram | Açık; diyagram çizilmedi |
+| REQ-09 | Kullanılan her tasarım deseni için ayrı sequence diyagramı sunulur. | s. 2 | Desen sayısı kadar katılımcı etkileşim diyagramı | Açık; diyagram çizilmedi |
+| REQ-10 | Her desenin problemi, katılımcı rolleri ve bu rolleri oynayan sınıflar eşleme tablosunda gösterilir. | s. 2 | [Eşleme tablosunun](patterns.md) gerçek sınıflarla tamamlanması | Öneri tablosu var; sınıflar yok |
+| REQ-11 | Çalışan prototip veya tam uygulama geliştirilir; kod düzenli ve iyi uygulamalara uygun olur. | s. 2 | Çalıştırma kanıtı ve kod incelemesi | Açık; kod yazılmadı |
+| REQ-12 | README kurulum, derleme ve çalıştırma adımlarını açıklar. | s. 2 | Temiz ortamda tekrar edilen gerçek komutlar | README var; uygulama komutları açık |
+| REQ-13 | Düzenli ve uygun yorumlanmış kod README ile GitHub bağlantısı veya ZIP olarak verilir; bağlantı erişilebilir olmalıdır. | s. 2 | Erişim veya ZIP açma kontrolü | Açık |
+| REQ-14 | Tasarım dokümanı özet, desen açıklamaları/trade-off, eşleme tablosu ve gerekli UML’leri içerir. | s. 2 | Son doküman paketi kontrolü | Açık |
+| REQ-15 | YouTube video bağlantısı teslim edilir; video İngilizce, unlisted ve en fazla 10 dakikadır. | s. 2 | Bağlantı, görünürlük, dil ve süre kontrolü | Açık |
+| REQ-16 | Video problem, desenler ve gerekçeleri ile canlı sistem demosunu kapsar. | s. 2-3 | Video içerik kontrolü | Açık |
+| REQ-17 | Üç üyenin tamamı konuşur; her üye kendi katkısını kendisi anlatır. | s. 3 | Üye bazında video bölümü | Açık |
+| REQ-18 | Kullanılan AI araçları ve amaçları açıklanır; her üye tüm tasarımı ve kodu açıklayabilir. | s. 3 | [AI kayıtları](ai-workflow.md), ekip içi anlatım kontrolü | İlk AI kaydı var; son kontrol açık |
+| REQ-19 | İntihal yapılmaz; projenin ayırt edici özellik ve tasarımı bulunur. | s. 3 | Kaynak atıfları ve gerekçeli özgün kararlar | Açık |
+| REQ-20 | Kod, tasarım dokümanı ve video 10 Aralık 2026’ya kadar teslim edilir; geç teslim kabul edilmez. | s. 2-3 | Üç teslimin ayrı doğrulaması ve ders sistemi kaydı | Açık |
+| REQ-21 | Asansör seçeneği kullanılıyorsa birden fazla asansör, kat talepleri ve verimli yönlendirme ele alınır. | s. 2, seçenek 10 | Çoklu asansör senaryosu ve belirlenen verim ölçütü | Konu varsayımına bağlı; açık |
+
+## PDF’nin izin verdiği esneklikler
+
+- **[PDF, s. 1]** Seçeneklerdeki desenler öneridir; değiştirilebilir veya yenileri eklenebilir. Toplam en az üç desen gerekir. Her kategoriden birer desen kullanma şartı yazmıyor.
+- **[PDF, s. 1]** “Factory”, Factory Method veya Abstract Factory anlamına gelebilir; bu bilgi asansör projesine Factory ekleme zorunluluğu yaratmaz.
+- **[PDF, s. 2]** Herhangi bir programlama dili kullanılabilir. GUI zorunlu değildir; CLI kabul edilir.
+- **[PDF, s. 2-3]** Unit testler opsiyoneldir; anlamlı testler bonus sağlayabilir. Bonusun miktarı belirtilmemiştir.
+- **[PDF, s. 3]** Aynı seçeneği birden fazla grup seçebilir; ayırt edici özellik/tasarım beklenir.
+
+## Fonksiyonel kabul önerileri
+
+Tamamı **[ÖNERİ]**: Ekip onayına kadar zorunlu ürün davranışı veya uygulanmış özellik değildir. Her biri için görev sahibi, gerçek doğrulama ve sonuç daha sonra kaydedilir.
+
+| Kimlik | Senaryo ve gözlenebilir sonuç | Bağlı şart |
+| --- | --- | --- |
+| FR-01 | En az iki asansör içeren bir bina senaryosu başlatılabilir; sayılar tasarım kararında belirlenir. | REQ-21 |
+| FR-02 | Geçerli bir kat çağrısı kaydedilir, bir asansöre atanır ve senaryo sonunda karşılandığı gözlenir. | REQ-06, REQ-21 |
+| FR-03 | Asansörün konum, yön ve çalışma durumu kullanıcıya gösterilir; imkânsız hareketlere izin verilmez. | REQ-06 |
+| FR-04 | En az iki yönlendirme yaklaşımı aynı girdilerle karşılaştırılır; seçilen ölçüt ve sonuçlar açıklanır. | REQ-05, REQ-21 |
+| FR-05 | Durum değişikliği kat/durum göstergelerine yansır; bildirimler kararlaştırılan zaman modeline uyar. | REQ-06 |
+| FR-06 | Aralık dışı veya geçersiz talepler anlaşılır biçimde reddedilir; simülasyon devam eder. | REQ-06, REQ-11 |
+| FR-07 | Sabit girdi ve açıkça belirtilen eşitlik bozma kuralıyla demo tekrarlanabilir. | REQ-16 |
+
+Bekleme süresi, gidilen kat sayısı, eşitlik bozma, yinelenen çağrılar, kapı durumu ve açlık/starvation davranışı [açık kararlardır](decisions.md); PDF bunlar için eşik vermez. Verim iddiası ölçüm olmadan yazılmaz.
+
+## Notlandırma
+
+**[PDF, s. 3]** Tasarım desenleri %30, işlevler %20, dokümantasyon %15, kod kalitesi %15, sunum/demo %20. Toplam %100; anlamlı testler ayrıca bonus olarak anılır.
+
+Son kabul ve kanıt listesi: [teslim kontrolü](delivery.md). Gereksinim değişikliği yalnızca yeni kaynak veya kayıtlı ekip kararıyla yapılır; ders zorunluluğu ekip kararıyla kaldırılamaz.
