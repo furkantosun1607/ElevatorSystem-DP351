@@ -1,0 +1,22 @@
+@startuml seq-mediator
+title Mediator pattern - a hall call, and a broken car's call handed over
+skinparam shadowing false
+participant ":FloorPanel\n(floor 8)" as P
+participant ":ElevatorController\n<<ConcreteMediator>>" as C
+participant "E3 : Elevator" as E3
+participant "E1 : Elevator" as E1
+
+P -> C : hallCall(8, DOWN)
+C -> C : strategy.selectElevator(...) = E3
+C -> E3 : addStop(8)
+note over P, E1 : The panel and the elevators never call each other.
+...
+E3 -> E3 : enterMaintenance()
+E3 -> C : elevatorOutOfService(E3, {8})
+C -> C : move "8 DOWN" back to waiting
+C -> C : strategy.selectElevator(...) = E1
+C -> E1 : addStop(8)
+...
+E1 -> C : elevatorArrived(E1, 8)
+C -> C : remove call, compute wait time
+@enduml

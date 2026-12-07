@@ -14,6 +14,8 @@
 
 ## Bu aşamanın kapsamı
 
+**Güncelleme (7 Aralık 2026):** [D-007/D-008](decisions.md) ile Java CLI simülasyonu, testler, UML ve tasarım dokümanı taslağı eklendi. Aşağıdaki paragraf ilk dokümantasyon aşamasını anlatır.
+
 README, kaynak analizi, gereksinim listesi, desen değerlendirmesi, ekip kuralları, AI süreci, karar ve teslim kayıtları hazırlanır. Kullanıcının talebi gereği uygulama, iskelet ve bağımlılık oluşturulmaz. Sınıf adları ve mimari bu aşamada sabitlenmez.
 
 ## İlk geliştirme kapsamına ilişkin öneri

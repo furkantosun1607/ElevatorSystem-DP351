@@ -1,0 +1,157 @@
+@startuml class-diagram
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+title Elevator Control Simulation - Class Diagram
+
+package model {
+  enum Direction {
+    UP
+    DOWN
+    IDLE
+  }
+  class HallCall <<record>> {
+    +floor: int
+    +direction: Direction
+  }
+  class SimulationClock {
+    -now: long
+    +now(): long
+    +advance()
+  }
+}
+
+package building {
+  class Building {
+    -floorCount: int
+    +call(floor, Direction)
+    +selectFloor(elevatorId, floor): boolean
+    +tick()
+    +runUntilQuiet(maxTicks): int
+    +render(): String
+  }
+  class FloorPanel <<Colleague>> {
+    -floor: int
+    +press(Direction)
+  }
+}
+
+package controller {
+  interface ElevatorMediator <<Mediator>> {
+    +hallCall(floor, Direction)
+    +carCall(elevatorId, floor): boolean
+    +elevatorArrived(Elevator, floor)
+    +elevatorOutOfService(Elevator, Set<Integer>)
+  }
+  class ElevatorController <<ConcreteMediator>> {
+    -assigned: Map<HallCall, Assignment>
+    -waiting: Map<HallCall, Long>
+    +register(Elevator)
+    +setStrategy(DispatchStrategy)
+    +addListener(DispatchListener)
+    +tick()
+  }
+}
+
+package elevator {
+  class Elevator <<Context / Colleague / Subject>> {
+    -id: int
+    -currentFloor: int
+    -direction: Direction
+    -stops: TreeSet<Integer>
+    +tick()
+    +addStop(floor): boolean
+    +enterMaintenance()
+    +exitMaintenance()
+    +pressCabinButton(floor): boolean
+    +addObserver(ElevatorObserver)
+  }
+  interface ElevatorState <<State>> {
+    +onTick(Elevator)
+    +addStop(Elevator, floor): boolean
+    +enterMaintenance(Elevator)
+    +exitMaintenance(Elevator)
+    +isInService(): boolean
+  }
+  abstract class AbstractElevatorState
+  class IdleState
+  class MovingUpState
+  class MovingDownState
+  class DoorsOpenState
+  class MaintenanceState
+}
+
+package strategy {
+  interface DispatchStrategy <<Strategy>> {
+    +selectElevator(HallCall, List<Elevator>): Optional<Elevator>
+    +name(): String
+  }
+  class NearestCarStrategy
+  class LeastBusyStrategy
+  class EnergySavingStrategy
+  class DispatchStrategies {
+    +byName(name, floors): DispatchStrategy
+  }
+}
+
+package observer {
+  interface ElevatorObserver <<Observer>> {
+    +onFloorChanged(Elevator, floor)
+    +onStateChanged(Elevator, old, new)
+  }
+  interface DispatchListener <<Observer>> {
+    +onHallCallAssigned(HallCall, Elevator)
+    +onHallCallQueued(HallCall)
+    +onHallCallServed(HallCall, Elevator, wait)
+  }
+  class FloorDisplay
+  class ConsoleLogger
+  class StatsCollector
+}
+
+package sim {
+  class Main {
+    +execute(line): boolean
+  }
+  class Benchmark {
+    +run(...): String
+  }
+}
+
+Main --> Building
+Benchmark --> Building
+Building *-- "1" ElevatorController
+Building *-- "*" FloorPanel
+Building *-- "*" FloorDisplay
+Building *-- StatsCollector
+Building *-- ConsoleLogger
+
+FloorPanel --> ElevatorMediator : hallCall()
+Elevator --> ElevatorMediator : arrived / outOfService
+ElevatorMediator <|.. ElevatorController
+ElevatorController o-- "*" Elevator
+ElevatorController --> DispatchStrategy
+ElevatorController --> "*" DispatchListener
+ElevatorController --> SimulationClock
+
+Elevator --> ElevatorState : state
+ElevatorState <|.. AbstractElevatorState
+AbstractElevatorState <|-- IdleState
+AbstractElevatorState <|-- MovingUpState
+AbstractElevatorState <|-- MovingDownState
+AbstractElevatorState <|-- DoorsOpenState
+AbstractElevatorState <|-- MaintenanceState
+
+DispatchStrategy <|.. NearestCarStrategy
+DispatchStrategy <|.. LeastBusyStrategy
+DispatchStrategy <|.. EnergySavingStrategy
+DispatchStrategies ..> DispatchStrategy : creates
+
+Elevator --> "*" ElevatorObserver : notifies
+ElevatorObserver <|.. FloorDisplay
+ElevatorObserver <|.. ConsoleLogger
+ElevatorObserver <|.. StatsCollector
+DispatchListener <|.. ConsoleLogger
+DispatchListener <|.. StatsCollector
+@enduml

@@ -12,6 +12,9 @@ Karar verildiğinde tarih, karar sahibi, gerekçe ve etkilenen gereksinimler ekl
 | D-004 | Geliştiriciler yalnız `dev` dalına push eder; merge yapmaz. | Kullanıcının açık talebi | Merge işi depo sorumlusundadır; teknik korumalar ayrıca uygulanır. |
 | D-005 | Asansör simülasyonu çalışma konusu kabul edilir. | Asistanın depo adından çıkardığı varsayım; kullanıcı onayı/resmi bildirim kanıtı değil | REQ-21 bu varsayıma bağlıdır. |
 | D-006 | Türkçe çalışma dokümanı, İngilizce video. | Doküman dili kullanıcı diline göre asistan tercihi; video dili PDF şartı | Teslim dokümanı için başka dil zorunluluğu görülmedi. |
+| D-007 | **D-001’in yerine geçer:** kodlama başladı; kod, testler, UML ve tasarım dokümanı taslağı `dev` dalına eklenir. | 7 Aralık 2026, ekip üyesi Ömer’in açık talebi (kod + UML + doküman, bu depoya `dev`) | Kod ekibin incelemesine açıktır; her üye kendi bölümünü açıklayabilmelidir. |
+| D-008 | Java 17 + Maven, CLI arayüz; State, Mediator, Strategy, Observer’ın dördü de kullanılır. Tick tabanlı zaman modeli, 10 kat/3 asansör varsayılan, LOOK hareket kuralı. | 7 Aralık 2026, Ömer’in seçimi (Java); desen ve model ayrıntıları AI önerisi, ekip onayı bekliyor | Q-04, Q-05, Q-06 ve Q-07 için önerilen kapanış; ekip itiraz ederse yeni kayıtla değiştirilir. |
+| D-009 | Teslim edilecek tasarım dokümanı İngilizce: [docs/DESIGN.md](../docs/DESIGN.md). Wiki Türkçe kalır. | 7 Aralık 2026, AI önerisi | D-006’yı teslim dokümanı için netleştirir. |
 
 ## Açık sorular ve kapanış kanıtı
 

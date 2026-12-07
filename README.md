@@ -4,7 +4,7 @@
 
 Bir binadaki birden fazla asansörün kat taleplerini karşılamasını ve yönlendirilmesini konu alan dönem projesi. Amaç, tasarım desenlerini somut problemlere uygulamak ve seçimlerin gerekçelerini çalışan bir simülasyonla göstermek.
 
-> **Mevcut aşama: yalnızca dokümantasyon.** Uygulama kodu, proje iskeleti, bağımlılık veya çalıştırılabilir ürün henüz yoktur. Asansör konusu depo adından hareketle çalışma konusu kabul edilmiştir; resmi konu bildirimi ayrıca doğrulanacaktır.
+> **Mevcut aşama (7 Aralık 2026): ilk çalışan sürüm.** Java 17 + Maven ile CLI simülasyonu, 20 JUnit testi, UML diyagramları ve İngilizce tasarım dokümanı taslağı eklendi ([D-007, D-008](wiki/decisions.md)). Ekip incelemesi bekliyor. Asansör konusu depo adından hareketle çalışma konusu kabul edilmiştir; resmi konu bildirimi ayrıca doğrulanacaktır.
 
 ## Önce bunları oku
 
@@ -50,14 +50,40 @@ GitHub korumaları henüz etkinleştirilmiş değildir. Bu belgeler tek başına
 
 ## Kurulum, derleme ve çalıştırma
 
-Bu aşamada yalnızca belgeleri okumak için depoyu klonlamak yeterlidir:
+**Ön koşullar:** Java 17 veya üstü (`java -version`), Apache Maven 3.8+ (`mvn -version`).
 
 ```powershell
 git clone https://github.com/furkantosun1607/ElevatorSystem-DP351.git
 cd ElevatorSystem-DP351
+git switch dev
+mvn clean package          # derler, testleri çalıştırır, target/elevator-sim.jar üretir
+mvn test                   # yalnız unit testler
+java -jar target/elevator-sim.jar
+java -jar target/elevator-sim.jar --floors 12 --elevators 4 --strategy leastbusy
 ```
 
-Programlama dili, sürümü, arayüz ve bağımlılıklar henüz seçilmedi. Bu nedenle kurulum/derleme/çalıştırma/test komutları henüz mevcut değildir. Kodlama ayrıca yetkilendirildiğinde ve teknoloji kararı kaydedildiğinde bu bölüm gerçek, temiz ortamda doğrulanmış komutlarla güncellenecektir.
+Komutlar Linux’ta OpenJDK 21 + Maven 3.9 ile doğrulandı (7 Aralık 2026); Windows’ta henüz denenmedi.
+
+### CLI komutları
+
+| Komut | Ne yapar |
+| --- | --- |
+| `call <kat> <up\|down>` | Kattaki çağrı düğmesine basar |
+| `go <asansör> <kat>` | Kabin içindeki kat düğmesine basar |
+| `step [n]` | Simülasyonu `n` tick ilerletir ve binayı çizer |
+| `run` | Tüm asansörler boşta kalana kadar çalıştırır |
+| `status` | Binayı çizer |
+| `strategy <nearest\|leastbusy\|energy>` | Atama algoritmasını çalışırken değiştirir |
+| `maintenance <asansör> <on\|off>` | Asansörü servis dışı alır / geri açar |
+| `log <on\|off>` | Olay satırlarını gösterir / gizler |
+| `stats` | Ortalama/en uzun bekleme ve gidilen kat sayısı |
+| `benchmark [çağrı] [seed]` | Aynı rastgele trafiği üç stratejiyle karşılaştırır |
+| `demo` | Tüm özellikleri gösteren hazır senaryo |
+| `help`, `quit` | |
+
+Katlar `0`’dan (zemin), asansörler `1`’den numaralanır. 1 tick = asansör bir kat ilerler; kapı 2 tick açık kalır. Çizimde `↑ ↓ ■` hareketli/boştaki kabin, `O` açık kapı, `X` bakımdaki kabin, `·` kabinin duracağı kattır.
+
+UML kaynakları `docs/diagrams/*.puml`; PNG’leri yeniden üretmek için [PlantUML](https://plantuml.com): `java -jar plantuml.jar -tpng docs/diagrams/*.puml`.
 
 ## Kapsam ve tasarım
 
@@ -67,4 +93,4 @@ PDF’nin 10. seçeneği birden çok asansör, kat talepleri ve verimli yönlend
 
 `README.md` giriş noktasıdır; `CONTRIBUTING.md` katkı sözleşmesini, `AGENTS.md` ajan talimatlarını içerir. `wiki/` proje bilgisini, kararları, görevleri ve çalışma kayıtlarını; `.github/pull_request_template.md` inceleme kontrol listesini barındırır. Ödevin değiştirilmemiş kopyası `wiki/sources/` altındadır.
 
-Kaynak kod veya boş uygulama klasörleri oluşturulmamıştır. Lisans seçimi yapılmamıştır; dış kaynak kullanımı ve atıflar [AI/akademik dürüstlük kurallarına](wiki/ai-workflow.md) göre kaydedilir.
+Uygulama `src/main/java/com/elevatorsim/` altındadır: `model/`, `elevator/` (State), `controller/` (Mediator), `strategy/` (Strategy), `observer/` (Observer), `building/`, `sim/` (CLI ve benchmark). Testler `src/test/java/`, İngilizce tasarım dokümanı [docs/DESIGN.md](docs/DESIGN.md), UML diyagramları `docs/diagrams/` altındadır. Lisans seçimi yapılmamıştır; dış kaynak kullanımı ve atıflar [AI/akademik dürüstlük kurallarına](wiki/ai-workflow.md) göre kaydedilir.

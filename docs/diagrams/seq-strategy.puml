@@ -1,0 +1,22 @@
+@startuml seq-strategy
+title Strategy pattern - choosing and swapping the dispatch algorithm
+skinparam shadowing false
+actor User
+participant ":Main" as M
+participant ":ElevatorController\n<<Context>>" as C
+participant ":NearestCarStrategy" as N
+participant ":EnergySavingStrategy" as S
+
+User -> M : call 5 down
+M -> C : hallCall(5, DOWN)
+C -> N : selectElevator(call, inService)
+N --> C : E1
+User -> M : strategy energy
+M -> C : setStrategy(new EnergySavingStrategy())
+User -> M : call 4 up
+M -> C : hallCall(4, UP)
+C -> S : selectElevator(call, inService)
+S -> S : car already on the way?\nelse a busy car?\nelse nearest idle
+S --> C : E1
+note right of C : The controller code did not change;\nonly the strategy object did.
+@enduml

@@ -8,10 +8,12 @@ Kaynak: [ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351.pdf), s. 2,
 
 | Aday desen | Problem ve olası katkı | Katılımcı rolleri | Gerçek sınıflar | Durum |
 | --- | --- | --- | --- | --- |
-| State | Asansör durumlarına göre izin verilen davranışları ayırmak | Context, State, ConcreteState | Henüz yok | Öneri |
-| Mediator | Asansörler ve çağrılar arasındaki koordinasyonu merkezileştirmek | Mediator, ConcreteMediator, Colleague | Henüz yok | Öneri |
-| Strategy | Yönlendirme algoritmasını değiştirip karşılaştırmak | Context, Strategy, ConcreteStrategy | Henüz yok | Öneri |
-| Observer | Durum değişikliklerini göstergelere bildirmek | Subject, Observer, ConcreteObserver | Henüz yok | Öneri |
+| State | Asansör durumlarına göre izin verilen davranışları ayırmak | Context, State, ConcreteState | `Elevator`; `ElevatorState`; `IdleState`, `MovingUpState`, `MovingDownState`, `DoorsOpenState`, `MaintenanceState` | Uygulandı (D-008), inceleme bekliyor |
+| Mediator | Asansörler ve çağrılar arasındaki koordinasyonu merkezileştirmek | Mediator, ConcreteMediator, Colleague | `ElevatorMediator`; `ElevatorController`; `FloorPanel`, `Elevator` | Uygulandı (D-008), inceleme bekliyor |
+| Strategy | Yönlendirme algoritmasını değiştirip karşılaştırmak | Context, Strategy, ConcreteStrategy | `ElevatorController`; `DispatchStrategy`; `NearestCarStrategy`, `LeastBusyStrategy`, `EnergySavingStrategy` | Uygulandı (D-008), inceleme bekliyor |
+| Observer | Durum değişikliklerini göstergelere bildirmek | Subject, Observer, ConcreteObserver | `Elevator`, `ElevatorController`; `ElevatorObserver`, `DispatchListener`; `FloorDisplay`, `ConsoleLogger`, `StatsCollector` | Uygulandı (D-008), inceleme bekliyor |
+
+**Güncelleme (7 Aralık 2026):** Gerçek sınıflar, trade-off açıklamaları, sınıf diyagramı ve dört sequence diyagramı [docs/DESIGN.md](../docs/DESIGN.md) ve `docs/diagrams/` içindedir. Aşağıdaki ön değerlendirme tarihsel kayıt olarak korunmuştur.
 
 ## Gerekçe ve alternatif ön değerlendirmesi
 
