@@ -29,3 +29,15 @@ Yeni kayıtlar alta eklenir. Eski olaylar sessizce değiştirilmez; düzeltme ge
 - **Doğrulama:** `mvn clean package` başarılı; 20/20 test geçti (Linux, OpenJDK 21, Maven 3.9). `demo` ve `benchmark` komutları elle çalıştırıldı; DESIGN.md’deki benchmark tablosu bu çıktıdan alındı. Windows’ta denenmedi.
 - **Uzak işlemler:** Merge yapılmadı; yalnız `dev` hedeflendi.
 - **Devir:** Ekip kodu inceler, üye isimleri/linkler ve AI kullanım bölümünü DESIGN.md’de doldurur, iş bölümünü (State / Mediator+Strategy / Observer+CLI) onaylar.
+
+## [2026-12-08] query/lint | REVIEW-01: Proje tamamlanma analizi
+
+- **Amaç:** Kullanıcının “proje tamamlanmış mı, eksiği var mı” isteğini kod, kaynak şartları ve gerçek çalıştırma kanıtıyla değerlendirmek.
+- **Kaynaklar:** PDF'nin üç sayfasının metni; README, CONTRIBUTING, AGENTS ve ilgili wiki sayfaları; 28 Java ana kaynağı, mevcut 20 test, `pom.xml`, DESIGN ve beş PlantUML kaynağı. Sınıf ve Observer PNG'leri görsel olarak incelendi.
+- **Araç/beceriler:** OpenAI Codex, PowerShell, `rg`, Git salt okunur sorguları, Java 24/JDK 21, yerel Maven 3.9.9, JUnit; `using-superpowers`, `systematic-debugging`, `verification-before-completion`. PDF becerisinin okuma talimatları incelendi; PDF çıktısı üretilmedi. LLMWiki sorgu/lint sonuçları kalıcı sayfaya işlendi.
+- **Çıktılar:** [İnceleme raporu](project-review.md), indeksin güncel teknik durumu, gereksinim matrisi, teslim durum notu ve AI kullanım kaydı. Ürün kodu/test kaynakları değiştirilmedi; geçici tanılama dosyaları `target/audit/` altında.
+- **Doğrulama:** Ana kaynaklar Java 17 hedefiyle derlendi. Mevcut 20 test JDK 21 üzerinde yerel JUnit başlatıcısıyla çalıştı: 20 başarılı, 0 başarısız/atlanan. Maven Surefire testi olarak sunulmaz. Varsayılan demo ve benchmark tekrarlandı; benchmark tablosu DESIGN ile eşleşti. Tam Maven package/test, çevrimdışı önbellekte eksik bağımlılıklar nedeniyle doğrulanamadı. Sandbox JAR erişim sorunu aynı yerel test komutlarının izinli sandbox dışı çalıştırılmasıyla aşıldı; dosya erişim sorunu ürün hatası sayılmadı.
+- **Bulgular:** Çoklu açık kapıda gösterge kaybı, küçük yapılandırmada demo hataları, bakım parametresi doğrulama eksikliği, benchmark'ta stratejiye göre farklı benzersiz çağrı sayımı ve eski wiki durumları. Tekrar üretim ve etkileri raporda. Hiçbiri düzeltilmiş olarak işaretlenmedi.
+- **Belge kontrolü:** Değişen/yeni altı Markdown sayfasında 51 göreli bağlantı kontrol edildi; kırık hedef veya UTF-8 replacement karakteri yok. `git diff --check` hata vermedi. Ham ve depodaki PDF'nin SHA-256 değerleri eşit. Git durumunda yalnız bu altı wiki dosyası değişik/yeni; ürün kaynakları aynı.
+- **Sınırlar:** Video, ders sistemi, resmi grup/konu, uzak erişim, insan kod incelemesi ve temiz Maven/JAR akışı doğrulanmadı. MiKTeX `pdftotext` tam metni verdi fakat kullanıcı log dizini erişimi nedeniyle hata koduyla çıktı; kaynak PDF değiştirilmedi.
+- **Devir:** Ekip hataları/ölçüm yorumunu inceler; belge sahibi gerçek isim/link/AI açıklamasını tamamlar; üç üye videoyu hazırlar; temsilci 10 Aralık tesliminin saatini ve teslim kanıtlarını doğrular. Commit, push veya merge yapılmadı.

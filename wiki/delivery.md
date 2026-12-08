@@ -1,5 +1,7 @@
 # Teslim ve video kontrolü
 
+**8 Aralık 2026 incelemesi:** Kod/UML ve tasarım belgesi taslağı mevcut, 20 test geçti; bu durum nihai teslim onayı değildir. Video bağlantısı, gerçek üye/AI açıklamaları, temiz Maven paketleme ve teslim/erişim kanıtları açık. [Kanıtlar ve öncelikli bulgular](project-review.md).
+
 ## Resmi tarihler
 
 **[PDF, s. 1]** Konu seçimi: **12 Kasım 2026**; yalnız ekip temsilcisi bildirir. **[PDF, s. 2-3]** Kod, tasarım dokümanı ve YouTube bağlantısı: **10 Aralık 2026**. Geç teslim kabul edilmez. Kaynak [ödev PDF’sidir](sources/Design_Patterns-Term_Project-CSE351.pdf).
@@ -8,7 +10,7 @@ PDF kesin saat, saat dilimi veya ayrıntılı yükleme arayüzü belirtmiyor. Te
 
 ## Son teslim kontrol listesi
 
-Kutular şu an bilinçli olarak boştur; dokümantasyon başlangıcı teslimin tamamlandığı anlamına gelmez.
+Kutular nihai kabulü gösterir; teknik parçaların mevcut olması insan incelemesi, erişim ve teslim kontrollerinin yapıldığı anlamına gelmez.
 
 - [ ] Üç kişilik resmi grup, temsilci ve konu bildirimi doğrulandı. REQ-01/02.
 - [ ] Çalışan, düzenli, uygun açıklamalı kod GitHub bağlantısı veya ZIP ile hazır. Bağlantının değerlendirici erişimi kontrol edildi. REQ-11/13.

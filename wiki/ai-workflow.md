@@ -50,6 +50,7 @@ Beceri erişilemiyorsa adı, eksiklik ve etkisi günlüğe yazılır; kullanılm
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | OpenAI Codex; LLMWiki yöntemi; Superpowers | PDF analizi, README/wiki, ekip ve ajan kurallarını oluşturma | README, CONTRIBUTING, AGENTS, wiki, PR şablonu | Ekip incelemesi bekliyor; kaynak sayfaları ve bağlantılar teknik olarak kontrol edilir |
 | 2026-12-07 | Claude (Anthropic), Claude Code | Java kodu, JUnit testleri, PlantUML diyagramları, İngilizce tasarım dokümanı taslağı, README/wiki güncellemesi | `pom.xml`, `src/`, `docs/`, README, wiki | Ömer tarafından talep edildi; ekip incelemesi ve her üyenin kendi bölümünü açıklaması bekliyor |
+| 2026-12-08 | OpenAI Codex; LLMWiki; Superpowers | Tamamlanma analizi, kaynak/kod karşılaştırması, mevcut testleri ve hata senaryolarını çalıştırma | Wiki inceleme raporu, indeks, gereksinim/teslim durumu ve günlük; geçici doğrulamalar `target/audit/` altında | Bulgular ekip incelemesine açık; ürün kodunda düzeltme yapılmadı |
 
 Bu satır gelecekteki kod üretimini kapsamaz. Her yeni kullanımda gerçek araç, amaç, tarih ve çıktılar eklenir; model sürümü bilinmiyorsa uydurulmaz. Harici kod, görsel veya metin kullanılırsa kaynağı ve kullanım koşulları ayrıca kaydedilir.
 
