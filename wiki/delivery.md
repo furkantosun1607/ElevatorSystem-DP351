@@ -1,6 +1,6 @@
 # Teslim ve video kontrolü
 
-**9 Aralık 2026** — Temiz Maven paketleme, 74 test ve JAR ile demo doğrulandı. Tasarım dokümanı, beş UML görseli ve kayıtlı AI kullanımı güncel. Son ekip incelemesi, gerçek üye ve katkı bilgileri, video, değerlendirici erişimi ve teslim teyidi açık. [Denetim kanıtı](project-review.md)
+**9 Aralık 2026** — Temiz Maven paketleme, 77 test ve JAR ile demo doğrulandı. Tasarım dokümanı, beş UML görseli ve kayıtlı AI kullanımı güncel. Son ekip incelemesi, gerçek üye ve katkı bilgileri, video, değerlendirici erişimi ve teslim teyidi açık. [Denetim kanıtı](project-review.md)
 
 ## Resmi tarihler
 

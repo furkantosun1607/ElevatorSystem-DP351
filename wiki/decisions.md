@@ -16,6 +16,7 @@ Karar verildiğinde tarih, karar sahibi, gerekçe ve etkilenen gereksinimler ekl
 | D-008 | Java 17 + Maven, CLI arayüz; State, Mediator, Strategy, Observer’ın dördü de kullanılır. Tick tabanlı zaman modeli, 10 kat/3 asansör varsayılan, LOOK hareket kuralı. | 7 Aralık 2026, Ömer’in seçimi (Java); desen ve model ayrıntıları AI önerisi, ekip onayı bekliyor | Q-04, Q-05, Q-06 ve Q-07 için önerilen kapanış; ekip itiraz ederse yeni kayıtla değiştirilir. |
 | D-009 | Teslim edilecek tasarım dokümanı İngilizce: [docs/DESIGN.md](../docs/DESIGN.md). Wiki Türkçe kalır. | 7 Aralık 2026, AI önerisi | D-006’yı teslim dokümanı için netleştirir. |
 | D-010 | Kat düğmesi ilk basıştan hizmete kadar tek açık çağrı üretir. Bakım kabine ait hedefleri iptal eder ve kat çağrılarını zaman damgasıyla korur. Benchmark aynı basışları oynatır, birleşen/karşılanan/bekleyen sayılarını ve tamamlanmayı gösterir. | 9 Aralık 2026, AUDIT-01’de uygulandı; ekip incelemesi açık | D-008’in çağrı modeli ve ölçüm tanımını somutlaştırır. [Denetim kanıtı](project-review.md) |
+| D-011 | `ElevatorObserver` kendi aboneliğini yönetebilir veya gözlemlediği kabini bakım moduna alabilir. Bakım bildirimi iç içe iletilebilir. Tick, bakımdan çıkış ve yeni çağrılar bildirim dışında yapılır. | 9 Aralık 2026, AUDIT-02 düzeltmesi; ekip incelemesi açık | D-010’un bakım kuralını Observer çağrıları için netleştirir. Eski durum, bakım sonrası hareketi veya varışı sürdüremez. [Denetim kanıtı](project-review.md) |
 
 ## Açık sorular ve kapanış kanıtı
 

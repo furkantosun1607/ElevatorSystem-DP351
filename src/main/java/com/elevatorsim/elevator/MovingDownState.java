@@ -11,6 +11,9 @@ public class MovingDownState extends AbstractElevatorState {
             return;
         }
         elevator.moveOneFloor(Direction.DOWN);
+        if (elevator.getState() != this) {
+            return; // A floor observer may have taken the car out of service.
+        }
         if (!openDoorsAtStop(elevator) && elevator.stops().lower(elevator.getCurrentFloor()) == null) {
             continueOrIdle(elevator);
         }

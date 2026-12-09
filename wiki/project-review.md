@@ -1,5 +1,18 @@
 # Teslim öncesi denetim
 
+## 9 Aralık 2026 — AUDIT-02 Observer sırasında bakım
+
+Kullanıcının paylaştığı bağımsız inceleme, `ac74f5f` sürümünde 640 senaryo ve 160.000 işlemde 45.306 kat çağrısının karşılandığını bildirdi. Bu takip çalışması, incelemenin ayrı Observer bulgusunu ve ilgili kapı açılışını odaklı testlerle yeniden üretti.
+
+| Senaryo | Eski sonuç | Düzeltme |
+| --- | --- | --- |
+| `onFloorChanged` sırasında bakım (yukarı/aşağı) | Eski hareket durumu, bakımda temizlenen duraklardan sonra `IdleState`’e geçiyordu. | Bildirimden sonra hareket eden durum hâlâ etkinse durak işleniyor. Kabin bakımda kalıyor ve çağrı kabin geri dönünce bir kez karşılanıyor. |
+| `onStateChanged` ile kapı açılışında bakım | Kapı açılışından kalan kod, kabin bakıma geçmişken Mediator’a varış mesajı gönderiyordu. | Varış yalnız kapı açılışı durumu hâlâ etkinse bildirilir. Kesilen çağrı kuyrukta korunur ve bakımdan dönüşte karşılanır. |
+
+Önceki kodda üç yeni vaka yukarıdaki nedenlerle başarısız oldu. Düzeltme sonrası `ObserverTest` 9/9 geçti. Windows Java 17.0.16 ve Maven 3.8.9 ile `mvn clean package` ve `mvn test` **77/77** geçti. JAR demoları 10/3, 5/2 ve 2/1 yapılandırmalarında iki çağrıyı da karşıladı. `benchmark 60 42` sonuçları önceki ölçümle eşleşti. 432 karma trafik senaryosunda kabul edilen 20.248 çağrı bakım sonrası tamamlandı.
+
+Observer sözleşmesi D-011’de ve DESIGN bölüm 3.4’te açıklandı. UML’deki normal hareket ve bildirim akışları geçerliliğini koruyor. [Karar kaydı](decisions.md) · [Tasarım dokümanı](../docs/DESIGN.md#34-observer)
+
 ## 9 Aralık 2026 — AUDIT-01
 
 Windows’ta Java 17 ile çalıştırılabilir JAR ve dört tasarım deseni doğrulandı. Kaynak kod ve teknik dokümanlar ekip incelemesine hazır. Resmi grup ve konu teyidi, insan incelemesi, video ve teslim işlemleri açık. [Teslim kontrolü](delivery.md)

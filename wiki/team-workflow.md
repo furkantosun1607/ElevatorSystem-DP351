@@ -64,5 +64,6 @@ Doğrulama kaydı, ayarı uygulayan kişiyi/tarihi, aktif kuralları ve gelişti
 | SETUP-01: İlk yayın, dev ve korumalar | Depo sorumlusu | Başka bir üye | Uzak dallar + ayar doğrulama kaydı | Dallar doğrulandı. Ayar kanıtı açık |
 | DEC-01: Üyeler, resmi konu ve teknoloji kararı | Ekip/temsilci | Üç üye | [Açık soruların](decisions.md) kaynağıyla kapanması | Açık |
 | AUDIT-01: Teslim öncesi denetim ve düzeltme | Kullanıcının açık talebiyle Codex desteği | Ekipten bağımsız üye atanacak | `src/`, Maven yapılandırması, README, DESIGN, UML ve ilgili wiki kayıtları. Önce yeniden üretim, ardından regresyon testleri, Maven/JAR ve belge doğrulaması | İnsan incelemesi bekliyor |
+| AUDIT-02: Observer bildirimi sırasında bakım | Kullanıcının açık talebiyle Codex desteği | Ekipten bağımsız üye atanacak | Hareket durumları, Observer sözleşmesi, odaklı test ve ilgili belgeler. Her iki yönde ve kapı açılışında yeniden üretim, Maven ve JAR doğrulaması | İnsan incelemesi bekliyor |
 
 İlgili sayfalar: [AI süreci](ai-workflow.md), [teslim](delivery.md), [günlük](log.md).

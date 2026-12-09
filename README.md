@@ -4,7 +4,7 @@
 
 Bir binadaki birden fazla asansörün kat taleplerini karşılamasını ve yönlendirilmesini konu alan dönem projesi. Amaç, tasarım desenlerini somut problemlere uygulamak ve seçimlerin gerekçelerini çalışan bir simülasyonla göstermek.
 
-> **Mevcut aşama (9 Aralık 2026)** — Java 17 CLI, İngilizce tasarım dokümanı ve beş UML diyagramı teslim öncesi denetimden geçti. Maven ile 74 test ve çalıştırılabilir JAR doğrulandı. İnsan ekip incelemesi, resmi konu teyidi, video ve ders sistemi teslimi açık. [Denetim raporu](wiki/project-review.md)
+> **Mevcut aşama (9 Aralık 2026)** — Java 17 CLI, İngilizce tasarım dokümanı ve beş UML diyagramı teslim öncesi denetimden geçti. Maven ile 77 test ve çalıştırılabilir JAR doğrulandı. İnsan ekip incelemesi, resmi konu teyidi, video ve ders sistemi teslimi açık. [Denetim raporu](wiki/project-review.md)
 
 ## Önce bunları oku
 

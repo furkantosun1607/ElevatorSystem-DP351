@@ -25,6 +25,6 @@ Bu dizin projenin sürümlenen bilgi merkezidir. Ayrı GitHub Wiki servisi kurul
 - **[ÖNERİ]**: Değerlendirmeye açık seçenek; henüz onaylanmış tasarım değildir.
 - **[AÇIK]**: Doğrulanması veya kararlaştırılması gereken konu.
 
-Durumlar `Belgelendi`, `Açık`, `Uygulanıyor` ve `Doğrulandı`. **9 Aralık 2026** — Windows ve Java 17’de Maven paketleme, 74 test ve JAR örnekleri doğrulandı. Tasarım belgesi ve beş UML güncel. İnsan ekip incelemesi, video ve nihai teslim açık. [Denetim raporu](project-review.md)
+Durumlar `Belgelendi`, `Açık`, `Uygulanıyor` ve `Doğrulandı`. **9 Aralık 2026** — Windows ve Java 17’de Maven paketleme, 77 test ve JAR örnekleri doğrulandı. Son düzeltme, Observer bildirimi sırasında bakım geçişini korur. İnsan ekip incelemesi, video ve nihai teslim açık. [Denetim raporu](project-review.md)
 
 Wiki bakım sözleşmesi [AI çalışma sürecinde](ai-workflow.md), ajanların başlangıç talimatı [AGENTS.md](../AGENTS.md) içindedir. Yeni sayfa eklendiğinde bu indeks ve [günlük](log.md) aynı değişiklikte güncellenir.

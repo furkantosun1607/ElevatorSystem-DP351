@@ -50,8 +50,11 @@ abstract class AbstractElevatorState implements ElevatorState {
         if (!elevator.stops().contains(elevator.getCurrentFloor())) {
             return false;
         }
-        elevator.changeState(new DoorsOpenState());
-        elevator.arriveAtCurrentFloor();
+        DoorsOpenState open = new DoorsOpenState();
+        elevator.changeState(open);
+        if (elevator.getState() == open) {
+            elevator.arriveAtCurrentFloor();
+        }
         return true;
     }
 

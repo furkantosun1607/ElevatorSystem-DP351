@@ -161,6 +161,14 @@ Each display tracks all open cars on its floor. Events run synchronously in regi
 order. The controller publishes assignment before adding a stop, so a call to a car
 with open doors always reports assignment before immediate service.
 
+An `ElevatorObserver` can change its subscription or call `enterMaintenance()` on
+the observed car during either callback. The maintenance transition applies immediately.
+It can deliver a nested state notification before the outer notification finishes.
+Callback arguments describe the event and the car exposes its current state. After
+notification, the interrupted movement or door-opening logic only continues if its
+state is still active. An interrupted door opening leaves the hall call active.
+Advance simulation time, end maintenance and submit requests outside these callbacks.
+
 **Trade-offs.**
 - *Alternative considered:* the elevator calling the displays directly, or displays
   polling every car each tick. Direct calls couple the model to the UI; polling wastes
@@ -203,11 +211,12 @@ with open doors always reports assignment before immediate service.
 
 ## 6. Testing
 
-The 74 JUnit 5 cases cover LOOK in both directions, door dwell, waiting and reassignment,
-runtime strategy changes, Observer event order, statistics, benchmark accounting and
-partial runs, invalid input and locale independence. The audit ran `mvn clean package`
-and `mvn test` on Windows with Java 17 and exercised the generated JAR with 10 floors /
-3 cars, 5 / 2 and 2 / 1. See the [audit evidence](../wiki/project-review.md).
+The 77 JUnit 5 cases cover LOOK in both directions, door dwell, waiting and reassignment,
+runtime strategy changes, Observer event order and maintenance during callbacks,
+statistics, benchmark accounting and partial runs, invalid input and locale independence.
+The audit ran `mvn clean package` and `mvn test` on Windows with Java 17 and exercised
+the generated JAR with 10 floors / 3 cars, 5 / 2 and 2 / 1. See the
+[audit evidence](../wiki/project-review.md).
 
 ## 7. Use of AI tools
 

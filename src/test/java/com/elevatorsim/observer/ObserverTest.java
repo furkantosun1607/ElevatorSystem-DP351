@@ -2,11 +2,16 @@ package com.elevatorsim.observer;
 
 import com.elevatorsim.TestSupport;
 import com.elevatorsim.building.Building;
+import com.elevatorsim.controller.ElevatorController;
 import com.elevatorsim.elevator.Elevator;
+import com.elevatorsim.elevator.MaintenanceState;
 import com.elevatorsim.model.Direction;
 import com.elevatorsim.model.HallCall;
+import com.elevatorsim.model.SimulationClock;
 import com.elevatorsim.strategy.NearestCarStrategy;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.OutputStream;
 import java.io.PrintStream;
@@ -139,5 +144,76 @@ class ObserverTest {
         assertEquals(List.of("MOVING_UP", "remaining observer: MOVING_UP",
                 "remaining observer: DOORS_OPEN", "remaining observer: IDLE"), events);
         assertEquals(2, stats.getTotalFloorsTravelled());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0, 5, 1, DOWN", "5, 0, 4, UP"})
+    void floorObserverCanTakeAMovingCarOutOfService(int start, int pickup, int interruption, Direction direction) {
+        Building building = new Building(6, 1, new NearestCarStrategy(6),
+                new PrintStream(OutputStream.nullOutputStream()));
+        building.selectFloor(1, start);
+        building.runUntilQuiet(20);
+        Elevator car = building.getController().findElevator(1);
+        car.addObserver(new ElevatorObserver() {
+            @Override
+            public void onFloorChanged(Elevator elevator, int floor) {
+                if (floor == interruption) {
+                    elevator.removeObserver(this);
+                    elevator.enterMaintenance();
+                }
+            }
+        });
+        building.call(pickup, direction);
+
+        building.tick();
+        building.tick();
+
+        assertEquals(interruption, car.getCurrentFloor());
+        assertInstanceOf(MaintenanceState.class, car.getState());
+        assertFalse(car.isInService());
+        building.tick();
+        assertEquals(interruption, car.getCurrentFloor());
+        assertEquals(1, building.getController().pendingHallCalls());
+        assertEquals(0, building.getStats().getServedCalls());
+
+        car.exitMaintenance();
+        building.runUntilQuiet(20);
+        assertTrue(building.getController().isQuiet());
+        assertEquals(1, building.getStats().getServedCalls());
+    }
+
+    @Test
+    void maintenanceDuringDoorOpeningPreventsAnArrivalMessageFromThatStop() {
+        List<String> arrivalStates = new ArrayList<>();
+        var controller = new ElevatorController(new NearestCarStrategy(3), new SimulationClock()) {
+            @Override
+            public void elevatorArrived(Elevator elevator, int floor) {
+                arrivalStates.add(elevator.getState().name());
+                super.elevatorArrived(elevator, floor);
+            }
+        };
+        Elevator car = new Elevator(1, 0, 2, 1);
+        controller.register(car);
+        car.addObserver(new ElevatorObserver() {
+            @Override
+            public void onStateChanged(Elevator elevator, String oldState, String newState) {
+                if ("DOORS_OPEN".equals(newState)) {
+                    elevator.removeObserver(this);
+                    elevator.enterMaintenance();
+                }
+            }
+        });
+        controller.hallCall(1, Direction.UP);
+
+        controller.tick();
+
+        assertInstanceOf(MaintenanceState.class, car.getState());
+        assertEquals(1, controller.pendingHallCalls());
+        assertTrue(arrivalStates.isEmpty(), () -> "Unexpected arrival states: " + arrivalStates);
+
+        car.exitMaintenance();
+        controller.tick();
+        assertEquals(List.of("DOORS_OPEN"), arrivalStates);
+        assertEquals(0, controller.pendingHallCalls());
     }
 }
