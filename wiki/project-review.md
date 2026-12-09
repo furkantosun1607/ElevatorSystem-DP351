@@ -1,4 +1,71 @@
-# Proje tamamlanma incelemesi — 8 Aralık 2026
+# Teslim öncesi denetim
+
+## 9 Aralık 2026 — AUDIT-01
+
+Windows’ta Java 17 ile çalıştırılabilir JAR ve dört tasarım deseni doğrulandı. Kaynak kod ve teknik dokümanlar ekip incelemesine hazır. Resmi grup ve konu teyidi, insan incelemesi, video ve teslim işlemleri açık. [Teslim kontrolü](delivery.md)
+
+### Önceki iki incelemenin bulguları
+
+| Bulgu | Bağımsız sonuç ve düzeltme |
+| --- | --- |
+| Çoklu açık kapı | Tek etiket ikinci açık kabini yazıp ilkini kaybediyordu. `FloorDisplay` artık açık kapıları kabin bazında saklıyor. Bir kapı kapandığında diğer kabin görünür kalıyor. |
+| Küçük binada demo | 5 kat / 2 kabinde sabit 5 ve 8. katlar ile E3 geçersizdi. Demo bina boyutundan geçerli bir kat seçiyor. Tek kabinde bakım sırasında çağrı kuyrukta kalıyor ve dönüşte karşılanıyor. |
+| `maintenance` ve `log` | `on` dışındaki girdiler `off` oluyordu. Ortak doğrulama yalnız bu iki değeri kabul ediyor. |
+| Benchmark çağrı sayıları | Eski `benchmark 60 42` istatistikleri yeniden üretildi. Stratejiye göre birleştirme farklılığı beklenen düğme davranışı, eski tablonun bu farkı saklaması ölçüm kusuruydu. Yeni tablo birleştirilen, karşılanan ve bekleyen çağrıları gösteriyor. |
+| Hareket eden kabinin bulunduğu kattaki durak | İki hareket durumu da önce ilerliyordu. Hareketten önce mevcut kat kontrolü eklendi. Diğer LOOK durakları korunuyor. |
+| Tekrarlanan kuyruk bildirimi | Yeniden deneme öncesi bekleyen harita boşaltılıyordu. Başarısız yeniden deneme aynı çağrıyı yeni sayıyordu. Kayıt atanabilene kadar kuyrukta kalıyor. Bakım aktarımı başarısızsa çağrı bir kez kuyruğa alınmış olarak bildirilir. |
+| Sayı ve argüman doğrulaması | Eksik/fazla CLI değerleri, geçersiz başlatma seçenekleri, negatif `step` ve sıfır/negatif benchmark basış sayıları reddediliyor. `step 0` geçerli ve zamanı ilerletmiyor. |
+| `run` ve benchmark tamamlanma durumu | `run` 1.000 tick’te kalan çağrıları ve aktif kabinleri yazıyor. Benchmark 10.000 tick son boşaltma sınırını kullanıyor ve bekleyen çağrı veya kapı süresi kalırsa `partial` gösteriyor. Kısa sınırla yapılan test, bekleyen çağrıyı ve yalnız kapı süresinin kaldığı durumu kapsıyor. |
+| Türkçe yerel ayar | Varsayılan yerel ayarla küçük harfe çevrilen `MAINTENANCE` ve `QUIT` tanınmıyordu. Komut ve ad çözümleme `Locale.ROOT` kullanıyor. Türkçe JVM ile JAR üzerinden de denendi. |
+| Bakımda kabin hedeflerinin silinmesi | Kabine özgü hedefler bilinçli olarak iptal edilir. Aynı kata ait açık kat çağrıları ilk zaman damgasıyla korunur ve başka bir kabine atanabilir. Yolcu/kabin transferi model dışı. Kullanılmayan `droppedStops` mesaj argümanı kaldırıldı ve davranış belgelendi. |
+
+### Bağımsız denetimde bulunan ek sorunlar
+
+| Alan | Kök neden ve düzeltme |
+| --- | --- |
+| Nearest ataması | Zıt yön cezası, çağrının katında duran hareket durumundaki kabini de cezalandırıyordu. Aynı katta maliyet sıfırdır ve kabin sonraki tick’te hareket etmeden durağı karşılayabilir. Yön tercihi diğer katlar için korunur. |
+| Doğrudan Mediator girdisi | Aralık dışı çağrı durak doğrulanmadan atama haritasına yazılabiliyordu. Salon çağrısının yönü ve hizmet verilebilir katı atamadan önce doğrulanıyor. Düğmenin kat sınırlarında mevcut olup olmadığını panel denetliyor. |
+| Observer listesi ve olay sırası | Bildirim sırasında abonelikten çıkma sonraki gözlemciyi atlayabiliyordu. Observer listeleri sabit bildirim anlık görüntüsü kullanıyor. Bir kapı açılışının tamamladığı çağrılar, dinleyiciler çağrılmadan önce atama tablosundan çıkarılıyor. Böylece dinleyici bakım başlattığında kalan tamamlanmış çağrı kaybolmuyor. |
+| İç içe yeniden atama | Analiz sırasında bir atama dinleyicisinin bakım başlatması, sonraki kuyruk girdisini iç dağıtımda tamamlayıp dış döngüde tekrar sayabiliyordu. Dış döngü her çağrının hâlâ beklediğini kontrol ediyor. Başka araca aktarılmış bir durağın eski kabine sonradan eklenmesi de önleniyor. |
+| Demo oturumu ve çıktı | Eski demo mevcut çağrıları ve kullanıcı ayarlarını yeni bina yaratarak siliyordu. Yeni demo ayrı bir bina kullanıyor. İstatistik satırı bittikten sonra komut istemi yeni satırda başlıyor. |
+| Maven 3.8 uyumluluğu | Maven 3.8.9 varsayılan derleyici eklentisi 3.1 ile Java 5 hedefi seçiliyordu. `pom.xml` Java 17 `release` ayarını destekleyen derleyici 3.13.0’ı sabitliyor. |
+| Teslim belgeleri | Önceki wiki durumları ve benchmark tablosu güncellendi. Tasarım belgesi örnek AI beyanı yerine gerçek kullanım kaydını içeriyor. Beş UML kaynağı davranış ve mesaj sırasıyla eşlendi, PNG’ler yeniden üretildi. |
+
+### Tekrar üretim ve son doğrulama
+
+- Başlangıçta 20 mevcut test Maven 3.9.9 ile çalıştı. İlk regresyon seti eski kodda 60 vakanın 29’unda beklenen hatayı gösterdi. Sonraki odaklı testler dinleyici kaynaklı kesilmeyi, çift sayımı ve eksik demo satır sonunu yeniden üretti. Tüm mevcut testler korundu.
+- Son durumda `mvn clean package` (3.8.9) ve ayrıca `mvn test` (3.9.9) başarılı. Her ikisinde **74 test, 0 başarısız, 0 hata, 0 atlanan**. Toplam 54 vaka eklendi. Testler iki hareket yönünü, kapı süresini, Observer olaylarını, çağrı birleştirme ve tamamlanma hesaplarını, bakım akışını, strateji değişimini, başlatma/komut doğrulamasını ve benchmark sınırını kapsıyor.
+- Geçici bir Java doğrulayıcısı, dört bina yüksekliği ve üç kabin sayısında 432 tohumlu senaryo çalıştırdı. Her olaydan sonra kabul edilen çağrı sayısı ile bekleyen ve karşılanan çağrıların toplamı eşleşti. Bakım sonrası 20.248 kabul edilen çağrının tamamı karşılandı.
+- `java -jar target/elevator-sim.jar` varsayılan 10/3, 5/2 ve 2/1 bina boyutlarında demo ile denendi. Üçü de iki çağrıyı tamamladı. 12/4 ve `leastbusy` ile README’deki alternatif komut da açıldı. `--floors` değeri verilmediğinde süreç kullanım bilgisiyle kod 2 döndürdü.
+- 2/1 senaryosunda çağrı bir kez kuyruğa alınmış göründü. `run` çıktısı `Tick limit (1000) reached: 1 pending hall call(s), 0 active elevator(s).` oldu. Bakım kapatılıp yeniden çalıştırılınca `Simulation complete after 3 ticks.` görüldü.
+- Varsayılan bina için `benchmark 60 42` çıktısı aşağıda. Bekleme karşılanan **benzersiz çağrı** başına ölçülür. Bu izde `energy` daha az kat gezdi ve daha çok basışı birleştirdi. Kat sayısı hareket mesafesini temsil eder. [Ölçüm yöntemi](../docs/DESIGN.md#measured-result)
+
+| Strateji | Birleşen | Karşılanan | Bekleyen | Ort. tick | En uzun | Gidilen kat | Durum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| nearest | 15 | 45 | 0 | 5.47 | 21 | 90 | complete |
+| leastbusy | 19 | 41 | 0 | 6.59 | 19 | 126 | complete |
+| energy | 29 | 31 | 0 | 16.68 | 37 | 36 | complete |
+
+### Değişen dosyalar
+
+| Yol | İçerik |
+| --- | --- |
+| `src/main/java/com/elevatorsim/{building,controller,elevator,model,observer,strategy}/` | Durak sırası, bakım ve yeniden atama, olay bildirimi, göstergeler, çağrı doğrulaması ve yönlendirme maliyeti |
+| `src/main/java/com/elevatorsim/sim/Main.java`, `Benchmark.java` | CLI doğrulaması, ayrı demo, çalışma sınırları ve benchmark muhasebesi |
+| `src/test/java/com/elevatorsim/` | Dört mevcut test sınıfında ek vakalar ve yeni `MainTest` / `BenchmarkTest` |
+| `pom.xml` | Maven 3.8 ve Java 17 uyumlu varsayılan derleme |
+| [README](../README.md), [DESIGN](../docs/DESIGN.md), `docs/diagrams/` | Komutlar, ölçümler, varsayımlar ve beş güncel PlantUML kaynak/PNG çifti |
+| [Wiki](index.md) | Gereksinim izleri, kararlar, teknik kanıt, teslim durumu ve AI kullanımı |
+
+### Ekipten beklenen teslim adımları
+
+1. Üç kişinin gerçek bilgilerini, temsilciyi, konu bildirimini ve katkılarını doğrulayın. Bağımsız ekip üyesi kodu ve UML’yi incelesin. Her üye kodun ve tasarımın tamamını açıklayabilsin.
+2. İngilizce, en fazla 10 dakika, üç üyenin de kendi katkısını anlattığı canlı demo videosunu YouTube’da unlisted yayımlayın. Bağlantıyı ayrı bir oturumda kontrol edip DESIGN’a ekleyin.
+3. Temsilci 10 Aralık 2026 teslim saatini ve kanalını ders sisteminden teyit etsin. Kaynak bağlantısı veya ZIP erişimini doğrulasın ve kodu, tasarım dokümanını ve video bağlantısını teslim etsin. [Ödev PDF’si, s. 1–3](sources/Design_Patterns-Term_Project-CSE351.pdf)
+
+## 8 Aralık 2026 — Önceki tamamlanma incelemesi
+
+Aşağıdaki bölüm ilk incelemenin tarihsel kaydıdır. Güncel teknik sonuçlar üst bölümde yer alır.
 
 **Sonuç:** Çalışan bir prototip var; proje son teslim açısından tamamlanmış değil. Kodun temel akışı çalışıyor ve mevcut 20 test geçti. Video, ekip bilgileri, nihai AI açıklaması, temiz Maven paketleme kanıtı ve teslim kaydı açık. Aşağıdaki hatalar giderilmedi; bu çalışma analiz ve kayıt kapsamındadır.
 

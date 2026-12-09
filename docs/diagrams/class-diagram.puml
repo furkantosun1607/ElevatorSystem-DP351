@@ -25,7 +25,7 @@ package model {
 package building {
   class Building {
     -floorCount: int
-    +call(floor, Direction)
+    +call(floor, Direction): boolean
     +selectFloor(elevatorId, floor): boolean
     +tick()
     +runUntilQuiet(maxTicks): int
@@ -33,16 +33,16 @@ package building {
   }
   class FloorPanel <<Colleague>> {
     -floor: int
-    +press(Direction)
+    +press(Direction): boolean
   }
 }
 
 package controller {
   interface ElevatorMediator <<Mediator>> {
-    +hallCall(floor, Direction)
+    +hallCall(floor, Direction): boolean
     +carCall(elevatorId, floor): boolean
     +elevatorArrived(Elevator, floor)
-    +elevatorOutOfService(Elevator, Set<Integer>)
+    +elevatorOutOfService(Elevator)
   }
   class ElevatorController <<ConcreteMediator>> {
     -assigned: Map<HallCall, Assignment>
@@ -50,6 +50,8 @@ package controller {
     +register(Elevator)
     +setStrategy(DispatchStrategy)
     +addListener(DispatchListener)
+    +pendingHallCalls(): int
+    +isQuiet(): boolean
     +tick()
   }
 }
@@ -64,8 +66,10 @@ package elevator {
     +addStop(floor): boolean
     +enterMaintenance()
     +exitMaintenance()
+    +servesFloor(floor): boolean
     +pressCabinButton(floor): boolean
     +addObserver(ElevatorObserver)
+    +removeObserver(ElevatorObserver)
   }
   interface ElevatorState <<State>> {
     +onTick(Elevator)
@@ -105,7 +109,11 @@ package observer {
     +onHallCallQueued(HallCall)
     +onHallCallServed(HallCall, Elevator, wait)
   }
-  class FloorDisplay
+  class FloorDisplay {
+    -openCars: Set<String>
+    +track(Elevator)
+    +render(): String
+  }
   class ConsoleLogger
   class StatsCollector
 }
@@ -120,7 +128,9 @@ package sim {
 }
 
 Main --> Building
+Main ..> DispatchStrategies
 Benchmark --> Building
+Benchmark ..> DispatchStrategies
 Building *-- "1" ElevatorController
 Building *-- "*" FloorPanel
 Building *-- "*" FloorDisplay

@@ -7,7 +7,7 @@ package com.elevatorsim.model;
  */
 public record HallCall(int floor, Direction direction) {
     public HallCall {
-        if (direction == Direction.IDLE) {
+        if (direction == null || direction == Direction.IDLE) {
             throw new IllegalArgumentException("A hall call needs UP or DOWN");
         }
     }

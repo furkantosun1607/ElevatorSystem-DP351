@@ -48,7 +48,7 @@ public class ConsoleLogger implements ElevatorObserver, DispatchListener {
 
     @Override
     public void onHallCallQueued(HallCall call) {
-        log("Hall call " + call + " queued (no elevator in service)");
+        log("Hall call " + call + " queued (no car assigned)");
     }
 
     @Override

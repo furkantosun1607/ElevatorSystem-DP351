@@ -14,7 +14,7 @@ Bu dizin projenin sürümlenen bilgi merkezidir. Ayrı GitHub Wiki servisi kurul
 | [LLMWiki ve Superpowers](ai-workflow.md) | Her AI destekli çalışmada |
 | [Kararlar ve açık sorular](decisions.md) | Yeni karar almadan önce |
 | [Teslim ve video](delivery.md) | Son teslim hazırlığında |
-| [8 Aralık tamamlanma incelemesi](project-review.md) | Doğrulanan özellikler, hatalar ve kalan teslim işleri |
+| [9 Aralık teslim öncesi denetimi](project-review.md) | Düzeltilen hatalar, doğrulama sonuçları ve kalan teslim işleri |
 | [Çalışma günlüğü](log.md) | Oturuma başlarken ve işi devrederken |
 | [Kaynak kayıtları](sources/README.md) | Bilginin kaynağını doğrularken |
 
@@ -25,6 +25,6 @@ Bu dizin projenin sürümlenen bilgi merkezidir. Ayrı GitHub Wiki servisi kurul
 - **[ÖNERİ]**: Değerlendirmeye açık seçenek; henüz onaylanmış tasarım değildir.
 - **[AÇIK]**: Doğrulanması veya kararlaştırılması gereken konu.
 
-Durumlar: `Belgelendi`, `Açık`, `Uygulanıyor`, `Doğrulandı`. Bir gereksinimin belgelenmesi onun uygulanmış olduğu anlamına gelmez. **8 Aralık 2026:** Çalışan CLI prototipi, UML dosyaları ve tasarım belgesi taslağı var; mevcut 20 test geçti. Video ve nihai teslim doğrulanmadı. Ayrıntılı kanıt ve eksikler [tamamlanma incelemesindedir](project-review.md).
+Durumlar `Belgelendi`, `Açık`, `Uygulanıyor` ve `Doğrulandı`. **9 Aralık 2026** — Windows ve Java 17’de Maven paketleme, 74 test ve JAR örnekleri doğrulandı. Tasarım belgesi ve beş UML güncel. İnsan ekip incelemesi, video ve nihai teslim açık. [Denetim raporu](project-review.md)
 
 Wiki bakım sözleşmesi [AI çalışma sürecinde](ai-workflow.md), ajanların başlangıç talimatı [AGENTS.md](../AGENTS.md) içindedir. Yeni sayfa eklendiğinde bu indeks ve [günlük](log.md) aynı değişiklikte güncellenir.

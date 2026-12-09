@@ -82,4 +82,36 @@ class ElevatorStateTest {
         assertThrows(IllegalArgumentException.class, () -> elevator.addStop(10));
         assertThrows(IllegalArgumentException.class, () -> elevator.addStop(-1));
     }
+
+    @Test
+    void servesACurrentFloorStopBeforeMovingUp() {
+        elevator.addStop(5);
+        TestSupport.ticks(elevator, 3);
+        assertInstanceOf(MovingUpState.class, elevator.getState());
+        assertEquals(2, elevator.getCurrentFloor());
+
+        elevator.addStop(2);
+        elevator.tick();
+
+        assertEquals(2, elevator.getCurrentFloor());
+        assertInstanceOf(DoorsOpenState.class, elevator.getState());
+        assertEquals(java.util.Set.of(5), elevator.getStops());
+    }
+
+    @Test
+    void servesACurrentFloorStopBeforeMovingDown() {
+        Elevator upper = new Elevator(1, 0, 9, 5);
+        TestSupport.controller(new NearestCarStrategy(10), upper);
+        upper.addStop(0);
+        TestSupport.ticks(upper, 3);
+        assertInstanceOf(MovingDownState.class, upper.getState());
+        assertEquals(3, upper.getCurrentFloor());
+
+        upper.addStop(3);
+        upper.tick();
+
+        assertEquals(3, upper.getCurrentFloor());
+        assertInstanceOf(DoorsOpenState.class, upper.getState());
+        assertEquals(java.util.Set.of(0), upper.getStops());
+    }
 }

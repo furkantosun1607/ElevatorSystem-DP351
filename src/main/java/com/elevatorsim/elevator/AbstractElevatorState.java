@@ -2,9 +2,6 @@ package com.elevatorsim.elevator;
 
 import com.elevatorsim.model.Direction;
 
-import java.util.Set;
-import java.util.TreeSet;
-
 /** Shared default behaviour for the concrete states. */
 abstract class AbstractElevatorState implements ElevatorState {
 
@@ -16,11 +13,10 @@ abstract class AbstractElevatorState implements ElevatorState {
 
     @Override
     public void enterMaintenance(Elevator elevator) {
-        Set<Integer> dropped = new TreeSet<>(elevator.stops());
         elevator.stops().clear();
         elevator.setDirection(Direction.IDLE);
         elevator.changeState(new MaintenanceState());
-        elevator.mediator().elevatorOutOfService(elevator, dropped);
+        elevator.mediator().elevatorOutOfService(elevator);
     }
 
     @Override
@@ -34,9 +30,7 @@ abstract class AbstractElevatorState implements ElevatorState {
      * while there are stops ahead, otherwise reverse, otherwise become idle.
      */
     protected static void continueOrIdle(Elevator elevator) {
-        if (elevator.stops().contains(elevator.getCurrentFloor())) {
-            elevator.changeState(new DoorsOpenState());
-            elevator.arriveAtCurrentFloor();
+        if (openDoorsAtStop(elevator)) {
             return;
         }
         Direction next = elevator.nextDirection();
@@ -50,6 +44,15 @@ abstract class AbstractElevatorState implements ElevatorState {
                 }
             }
         }
+    }
+
+    protected static boolean openDoorsAtStop(Elevator elevator) {
+        if (!elevator.stops().contains(elevator.getCurrentFloor())) {
+            return false;
+        }
+        elevator.changeState(new DoorsOpenState());
+        elevator.arriveAtCurrentFloor();
+        return true;
     }
 
     @Override

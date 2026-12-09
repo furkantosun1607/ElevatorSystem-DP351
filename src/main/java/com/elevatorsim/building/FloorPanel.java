@@ -20,14 +20,14 @@ public class FloorPanel {
         this.mediator = mediator;
     }
 
-    public void press(Direction direction) {
+    public boolean press(Direction direction) {
         if (direction == Direction.UP && !hasUp) {
             throw new IllegalArgumentException("Top floor has no UP button");
         }
         if (direction == Direction.DOWN && !hasDown) {
             throw new IllegalArgumentException("Ground floor has no DOWN button");
         }
-        mediator.hallCall(floor, direction);
+        return mediator.hallCall(floor, direction);
     }
 
     public int getFloor() {

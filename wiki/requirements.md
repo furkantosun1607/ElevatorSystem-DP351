@@ -2,7 +2,7 @@
 
 Ana kaynak: [SRC-001 ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351.pdf). Aşağıdaki sayfa numaraları 3 sayfalık PDF’nin fiziksel sayfalarıdır. Her satır **[PDF]** şartıdır; alt bölümdeki senaryolar ayrıca **[ÖNERİ]** olarak işaretlenmiştir.
 
-**8 Aralık 2026:** Teknik durumlar mevcut kod ve çalıştırma kanıtıyla güncellendi. İnsan ekip onayı, resmi kayıtlar ve nihai teslim ayrı kontrollerdir. [İnceleme, test yöntemi ve bilinen eksikler](project-review.md).
+**9 Aralık 2026** — Teknik durumlar güncel kod, Maven/JAR denemeleri ve UML incelemesine dayanır. İnsan ekip onayı, resmi kayıtlar ve nihai teslim kontrolleri ayrıca izlenir. [Denetim kanıtı](project-review.md)
 
 ## Resmi gereksinim matrisi
 
@@ -12,20 +12,20 @@ Ana kaynak: [SRC-001 ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351
 | REQ-02 | On seçenekten biri seçilir; seçimi yalnız temsilci bildirir. | s. 1 | Bildirim kaydı ve konu; [kararlar](decisions.md) | Asansör konusu varsayımı belgelendi; bildirim açık |
 | REQ-03 | En az üç tasarım deseni kullanılmalıdır. | s. 1-2 | Gerçek uygulama ve [desen eşlemesi](patterns.md) | Kodda dört desen mevcut; ekip incelemesi bekliyor |
 | REQ-04 | Her desenin neden seçildiği ve hangi somut problemi çözdüğü açıklanır. | s. 2 | Uygulamayla tutarlı desen açıklaması | DESIGN bölüm 3'te mevcut; son ekip onayı açık |
-| REQ-05 | Alternatifler, tercih gerekçesi ve ek sınıf/dolaylılık/karmaşıklık gibi maliyetler tartışılır. | s. 2 | Desen başına trade-off değerlendirmesi | DESIGN'da mevcut; benchmark yorumunun sınırları incelemede kayıtlı |
-| REQ-06 | Gerçek ihtiyaca yönelik amaç, açık kullanıcı etkileşimleri ve işlevler tanımlanır. | s. 2 | [Özet](overview.md), onaylı senaryolar, çalışan demo | CLI etkileşimleri mevcut; varsayılan demo doğrulandı; uç durum hataları açık |
+| REQ-05 | Alternatifler, tercih gerekçesi ve ek sınıf/dolaylılık/karmaşıklık gibi maliyetler tartışılır. | s. 2 | Desen başına trade-off değerlendirmesi | DESIGN bölümü 3’te gerekçeler ve ölçülen benchmark sonuçları var |
+| REQ-06 | Gerçek ihtiyaca yönelik amaç, açık kullanıcı etkileşimleri ve işlevler tanımlanır. | s. 2 | [Özet](overview.md), onaylı senaryolar, çalışan demo | Varsayılan, 5/2 ve 2/1 bina demoları JAR ile doğrulandı |
 | REQ-07 | Proje özeti, amaç ve kullanılan desenlerin ayrıntılı açıklaması sunulur. | s. 2 | Son tasarım dokümanı | DESIGN bölümleri 1–4 mevcut; nihai belge yer tutucuları açık |
-| REQ-08 | Sistemin genel yapısını gösteren bir UML sınıf diyagramı sunulur. | s. 2 | Gerçek sınıflarla tutarlı genel diyagram | Kaynak/PNG mevcut ve görseli incelendi; son ekip incelemesi açık |
-| REQ-09 | Kullanılan her tasarım deseni için ayrı sequence diyagramı sunulur. | s. 2 | Desen sayısı kadar katılımcı etkileşim diyagramı | Dört kaynak/PNG mevcut; son kod/diyagram kabulü açık |
+| REQ-08 | Sistemin genel yapısını gösteren bir UML sınıf diyagramı sunulur. | s. 2 | Gerçek sınıflarla tutarlı genel diyagram | Kaynak güncellendi, PNG yeniden üretildi ve incelendi. İnsan ekip incelemesi açık |
+| REQ-09 | Kullanılan her tasarım deseni için ayrı sequence diyagramı sunulur. | s. 2 | Desen sayısı kadar katılımcı etkileşim diyagramı | Dört kaynak güncellendi ve PNG’leri incelendi. İnsan ekip incelemesi açık |
 | REQ-10 | Her desenin problemi, katılımcı rolleri ve bu rolleri oynayan sınıflar eşleme tablosunda gösterilir. | s. 2 | [Eşleme tablosunun](patterns.md) gerçek sınıflarla tamamlanması | Gerçek sınıflarla DESIGN bölüm 4'te mevcut |
-| REQ-11 | Çalışan prototip veya tam uygulama geliştirilir; kod düzenli ve iyi uygulamalara uygun olur. | s. 2 | Çalıştırma kanıtı ve kod incelemesi | Java 17 hedefi derlendi, demo ve 20 test geçti; incelemedeki hatalar açık |
-| REQ-12 | README kurulum, derleme ve çalıştırma adımlarını açıklar. | s. 2 | Temiz ortamda tekrar edilen gerçek komutlar | Komutlar mevcut; bu ortamda tam Maven paketleme/JAR akışı doğrulanamadı |
+| REQ-11 | Çalışan prototip veya tam uygulama geliştirilir; kod düzenli ve iyi uygulamalara uygun olur. | s. 2 | Çalıştırma kanıtı ve kod incelemesi | Java 17 temiz paketleme, 74 JUnit vakası ve JAR doğrulandı. İnsan ekip incelemesi açık |
+| REQ-12 | README kurulum, derleme ve çalıştırma adımlarını açıklar. | s. 2 | Temiz ortamda tekrar edilen gerçek komutlar | Windows’ta Maven 3.8.9 ile paket, 3.9.9 ile test ve iki README JAR başlatma komutu doğrulandı |
 | REQ-13 | Düzenli ve uygun yorumlanmış kod README ile GitHub bağlantısı veya ZIP olarak verilir; bağlantı erişilebilir olmalıdır. | s. 2 | Erişim veya ZIP açma kontrolü | Açık |
-| REQ-14 | Tasarım dokümanı özet, desen açıklamaları/trade-off, eşleme tablosu ve gerekli UML’leri içerir. | s. 2 | Son doküman paketi kontrolü | Ana teknik içerik mevcut; yer tutucular, AI açıklaması ve son paket kontrolü açık |
+| REQ-14 | Tasarım dokümanı özet, desen açıklamaları/trade-off, eşleme tablosu ve gerekli UML’leri içerir. | s. 2 | Son doküman paketi kontrolü | Teknik içerik, UML ve kayıtlı AI kullanımı güncel. Gerçek grup bilgileri, video ve son ekip kontrolü açık |
 | REQ-15 | YouTube video bağlantısı teslim edilir; video İngilizce, unlisted ve en fazla 10 dakikadır. | s. 2 | Bağlantı, görünürlük, dil ve süre kontrolü | Açık |
 | REQ-16 | Video problem, desenler ve gerekçeleri ile canlı sistem demosunu kapsar. | s. 2-3 | Video içerik kontrolü | Açık |
 | REQ-17 | Üç üyenin tamamı konuşur; her üye kendi katkısını kendisi anlatır. | s. 3 | Üye bazında video bölümü | Açık |
-| REQ-18 | Kullanılan AI araçları ve amaçları açıklanır; her üye tüm tasarımı ve kodu açıklayabilir. | s. 3 | [AI kayıtları](ai-workflow.md), ekip içi anlatım kontrolü | İlk AI kaydı var; son kontrol açık |
+| REQ-18 | Kullanılan AI araçları ve amaçları açıklanır; her üye tüm tasarımı ve kodu açıklayabilir. | s. 3 | [AI kayıtları](ai-workflow.md), ekip içi anlatım kontrolü | Bilinen kullanım DESIGN ve wiki’de. Her üyenin açıklama kontrolü açık |
 | REQ-19 | İntihal yapılmaz; projenin ayırt edici özellik ve tasarımı bulunur. | s. 3 | Kaynak atıfları ve gerekçeli özgün kararlar | Açık |
 | REQ-20 | Kod, tasarım dokümanı ve video 10 Aralık 2026’ya kadar teslim edilir; geç teslim kabul edilmez. | s. 2-3 | Üç teslimin ayrı doğrulaması ve ders sistemi kaydı | Açık |
 | REQ-21 | Asansör seçeneği kullanılıyorsa birden fazla asansör, kat talepleri ve verimli yönlendirme ele alınır. | s. 2, seçenek 10 | Çoklu asansör senaryosu ve belirlenen verim ölçütü | Çoklu asansör/çağrılar ve üç strateji mevcut; benchmark sınırlaması kayıtlı, resmi konu teyidi açık |
@@ -52,7 +52,7 @@ Tamamı **[ÖNERİ]**: Ekip onayına kadar zorunlu ürün davranışı veya uygu
 | FR-06 | Aralık dışı veya geçersiz talepler anlaşılır biçimde reddedilir; simülasyon devam eder. | REQ-06, REQ-11 |
 | FR-07 | Sabit girdi ve açıkça belirtilen eşitlik bozma kuralıyla demo tekrarlanabilir. | REQ-16 |
 
-Bekleme süresi, gidilen kat sayısı, eşitlik bozma, yinelenen çağrılar, kapı durumu ve açlık/starvation davranışı [açık kararlardır](decisions.md); PDF bunlar için eşik vermez. Verim iddiası ölçüm olmadan yazılmaz.
+D-008 ve D-010 mevcut zaman, çağrı ve ölçüm tercihlerini kaydeder. Bekleme, gidilen katlar, eşitlik bozma ve kapı davranışı DESIGN’da açıklanır. Sürekli trafikte gecikme için kesin üst sınır modellenmez. Model tercihleri insan ekip incelemesine açıktır. [Kararlar](decisions.md)
 
 ## Notlandırma
 

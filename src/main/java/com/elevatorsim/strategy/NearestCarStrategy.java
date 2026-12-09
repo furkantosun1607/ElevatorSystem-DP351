@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * ConcreteStrategy: picks the car that can reach the floor soonest.
- * Idle cars and cars already heading that way cost their distance; cars moving
- * away pay a penalty because they must finish their trip and turn around.
+ * ConcreteStrategy: estimates pickup cost from distance and a direction penalty.
+ * Cars at the requested floor, idle cars and same-direction cars on the way
+ * use distance alone. Other cars pay a penalty.
  */
 public class NearestCarStrategy implements DispatchStrategy {
     private final int wrongWayPenalty;
@@ -30,7 +30,7 @@ public class NearestCarStrategy implements DispatchStrategy {
 
     int cost(Elevator e, HallCall call) {
         int d = Routes.distance(e, call.floor());
-        if (e.getDirection() == Direction.IDLE || Routes.isOnTheWay(e, call)) {
+        if (d == 0 || e.getDirection() == Direction.IDLE || Routes.isOnTheWay(e, call)) {
             return d;
         }
         return d + wrongWayPenalty;

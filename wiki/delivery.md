@@ -1,6 +1,6 @@
 # Teslim ve video kontrolü
 
-**8 Aralık 2026 incelemesi:** Kod/UML ve tasarım belgesi taslağı mevcut, 20 test geçti; bu durum nihai teslim onayı değildir. Video bağlantısı, gerçek üye/AI açıklamaları, temiz Maven paketleme ve teslim/erişim kanıtları açık. [Kanıtlar ve öncelikli bulgular](project-review.md).
+**9 Aralık 2026** — Temiz Maven paketleme, 74 test ve JAR ile demo doğrulandı. Tasarım dokümanı, beş UML görseli ve kayıtlı AI kullanımı güncel. Son ekip incelemesi, gerçek üye ve katkı bilgileri, video, değerlendirici erişimi ve teslim teyidi açık. [Denetim kanıtı](project-review.md)
 
 ## Resmi tarihler
 
@@ -30,7 +30,7 @@ Kutular nihai kabulü gösterir; teknik parçaların mevcut olması insan incele
 
 ## Ekip içi takvim önerisi
 
-Aşağıdaki tarihler **[ÖNERİ]** niteliğindedir; resmi ara teslim veya onaylanmış iş planı değildir. Şu anki dokümantasyon isteği kodlamayı başlatmaz. Yeni geliştirme yetkisi ve ekip kararı gelirse kalan süreye göre tekrar değerlendirilir.
+Aşağıdaki tarihler 4 Aralık’ta kaydedilen **[ÖNERİ]** niteliğindeki ekip içi kontrol noktalarıdır. Güncel teknik durum üstteki denetim kaydında yer alır.
 
 | Tarih | Önerilen kontrol noktası |
 | --- | --- |
@@ -52,7 +52,7 @@ Demo girdileri ve beklenen sonuçlar önceden kaydedilir. Video bağlantısı fa
 | --- | --- |
 | Teslim edilen commit / sürüm | Henüz yok |
 | Erişilebilir depo bağlantısı veya ZIP | Henüz teslim doğrulanmadı |
-| Son tasarım dokümanı / UML bağlantıları | Henüz yok |
+| Son tasarım dokümanı / UML bağlantıları | Teknik aday mevcut. Ekip onayı açık. [DESIGN ve diyagramlar](../docs/DESIGN.md) |
 | YouTube unlisted bağlantısı, süre ve dil | Henüz yok |
 | Üç konuşmacı ve anlattıkları bölümler | Henüz kaydedilmedi |
 | Teslim eden, tarih/saat, ders sistemi teyidi | Henüz yok |

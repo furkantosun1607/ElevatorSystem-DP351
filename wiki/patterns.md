@@ -4,7 +4,7 @@ Kaynak: [ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351.pdf), s. 2,
 
 **[PDF]** State, Mediator, Strategy ve Observer bu seçenek için önerilir. Toplam en az üç desen zorunludur; dördünün tamamı zorunlu değildir. Kullanılan her desenin gerekçesi, alternatifleri, maliyetleri, rolleri, gerçek sınıfları ve sequence diyagramı bulunmalıdır.
 
-**[ÖNERİ]** Dört adayın da aşağıdaki problemleri karşılayıp karşılamadığı değerlendirilsin. Henüz kesin seçim, sınıf tasarımı veya uygulanmış desen yoktur. Bu tablo kod iskeleti değildir; gerçek sınıf adları kodlama kararından sonra doldurulur.
+Dört desen D-008 kapsamında Java uygulamasında yer alıyor. Eşleme gerçek kodu gösteriyor. İnsan ekip incelemesi açık.
 
 | Aday desen | Problem ve olası katkı | Katılımcı rolleri | Gerçek sınıflar | Durum |
 | --- | --- | --- | --- | --- |
@@ -34,6 +34,6 @@ Kullanılmayan aday “kullanılmadı” gerekçesiyle kaydedilir. Yeni desen ek
 
 ## UML teslim koşulu
 
-Genel sınıf diyagramı tüm sistem yapısını göstermelidir. Her **kullanılan** desen için katılımcılar arasındaki gerçek mesajlaşmayı gösteren ayrı sequence diyagramı hazırlanmalıdır. Örneğin dört adayın tamamı kullanılırsa bir genel sınıf diyagramı ve dört sequence diyagramı gerekir. Henüz hiçbir diyagram hazırlanmadı; kodla uyuşmayan hayali sınıflar çizilmez.
+Genel sistem yapısı ve her desen için ayrı mesaj akışı beş UML diyagramıyla belgelenmiştir. 9 Aralık denetiminde kaynaklar güncel kodla karşılaştırıldı ve görseller yeniden üretildi. [Tasarım dokümanı](../docs/DESIGN.md)
 
 İlgili sayfalar: [Gereksinimler REQ-03/10](requirements.md), [karar kaydı](decisions.md), [teslim](delivery.md).

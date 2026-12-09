@@ -2,24 +2,26 @@
 title Observer pattern - one elevator event, many displays
 skinparam shadowing false
 participant "E1 : Elevator\n<<Subject>>" as E
-participant ":FloorDisplay\n(x N floors)" as F
 participant ":ConsoleLogger" as L
 participant ":StatsCollector" as S
+participant ":FloorDisplay\n(one per floor)" as F
 participant ":ElevatorController\n<<Subject>>" as C
 
 E -> E : moveOneFloor(UP)
-loop for each registered ElevatorObserver
+E -> L : onFloorChanged(E1, 5)
+E -> S : onFloorChanged(E1, 5)
+loop each floor display
   E -> F : onFloorChanged(E1, 5)
-  E -> L : onFloorChanged(E1, 5)
-  E -> S : onFloorChanged(E1, 5)
 end
-E -> E : changeState(DoorsOpen)
-E -> F : onStateChanged(E1, MOVING_UP, DOORS_OPEN)
+E -> E : changeState(new DoorsOpenState)
 E -> L : onStateChanged(...)
 E -> S : onStateChanged(...)
-E -> C : elevatorArrived(E1, 5)
-loop for each DispatchListener
-  C -> L : onHallCallServed(5 DOWN, E1, wait)
-  C -> S : onHallCallServed(5 DOWN, E1, wait)
+loop each floor display
+  E -> F : onStateChanged(E1, MOVING_UP, DOORS_OPEN)
 end
+note right of F : Floor 5 adds E1 to its set\nof cars with open doors.
+E -> C : elevatorArrived(E1, 5)
+C -> C : remove matching assignments
+C -> L : onHallCallServed(5 DOWN, E1, wait)
+C -> S : onHallCallServed(5 DOWN, E1, wait)
 @enduml

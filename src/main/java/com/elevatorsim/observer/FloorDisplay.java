@@ -1,20 +1,23 @@
 package com.elevatorsim.observer;
 
+import com.elevatorsim.elevator.DoorsOpenState;
 import com.elevatorsim.elevator.Elevator;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
  * ConcreteObserver: the indicator panel above the elevator doors on one floor.
  * It keeps the position of every car (pushed to it by the elevators) and shows
- * the closest car in service, plus the car whose doors are open on this floor.
+ * the cars with doors open on this floor, or the closest car in service.
  */
 public class FloorDisplay implements ElevatorObserver {
     private final int floor;
     private final Map<Integer, Integer> carFloors = new TreeMap<>();
     private final Map<Integer, String> carDirections = new TreeMap<>();
-    private String openCar = "";
+    private final Set<String> openCars = new TreeSet<>();
 
     public FloorDisplay(int floor) {
         this.floor = floor;
@@ -28,11 +31,6 @@ public class FloorDisplay implements ElevatorObserver {
     @Override
     public void onStateChanged(Elevator e, String oldState, String newState) {
         update(e);
-        if (e.getCurrentFloor() == floor && "DOORS_OPEN".equals(newState)) {
-            openCar = e.label();
-        } else if (e.label().equals(openCar) && !"DOORS_OPEN".equals(newState)) {
-            openCar = "";
-        }
     }
 
     /** Registers the car's initial position before any event arrives. */
@@ -41,6 +39,11 @@ public class FloorDisplay implements ElevatorObserver {
     }
 
     private void update(Elevator e) {
+        if (e.getCurrentFloor() == floor && e.getState() instanceof DoorsOpenState) {
+            openCars.add(e.label());
+        } else {
+            openCars.remove(e.label());
+        }
         if (e.isInService()) {
             carFloors.put(e.getId(), e.getCurrentFloor());
             carDirections.put(e.getId(), e.getDirection().symbol());
@@ -51,8 +54,8 @@ public class FloorDisplay implements ElevatorObserver {
     }
 
     public String render() {
-        if (!openCar.isEmpty()) {
-            return openCar + " doors open";
+        if (!openCars.isEmpty()) {
+            return String.join(", ", openCars) + " doors open";
         }
         return carFloors.entrySet().stream()
                 .min(Map.Entry.<Integer, Integer>comparingByValue(

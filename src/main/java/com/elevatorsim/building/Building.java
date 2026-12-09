@@ -53,9 +53,9 @@ public class Building {
         controller.addListener(stats);
     }
 
-    /** Presses a hall button on a floor. */
-    public void call(int floor, Direction direction) {
-        panel(floor).press(direction);
+    /** Presses a hall button. Returns false when the press merges with a pending call. */
+    public boolean call(int floor, Direction direction) {
+        return panel(floor).press(direction);
     }
 
     /** Presses a cabin button inside an elevator. */
@@ -70,6 +70,9 @@ public class Building {
 
     /** Runs until everything is idle or maxTicks pass. Returns the ticks run. */
     public int runUntilQuiet(int maxTicks) {
+        if (maxTicks < 0) {
+            throw new IllegalArgumentException("Tick limit must be nonnegative");
+        }
         int ticks = 0;
         while (!controller.isQuiet() && ticks < maxTicks) {
             tick();

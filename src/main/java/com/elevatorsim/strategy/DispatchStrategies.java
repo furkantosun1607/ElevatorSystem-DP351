@@ -1,6 +1,7 @@
 package com.elevatorsim.strategy;
 
 import java.util.List;
+import java.util.Locale;
 
 /** Creates strategies by name for the command line. */
 public final class DispatchStrategies {
@@ -9,7 +10,7 @@ public final class DispatchStrategies {
     private DispatchStrategies() { }
 
     public static DispatchStrategy byName(String name, int floorCount) {
-        switch (name.trim().toLowerCase()) {
+        switch (name.trim().toLowerCase(Locale.ROOT)) {
             case "nearest": return new NearestCarStrategy(floorCount);
             case "leastbusy": return new LeastBusyStrategy();
             case "energy": return new EnergySavingStrategy();

@@ -4,7 +4,7 @@
 
 Bir binadaki birden fazla asansörün kat taleplerini karşılamasını ve yönlendirilmesini konu alan dönem projesi. Amaç, tasarım desenlerini somut problemlere uygulamak ve seçimlerin gerekçelerini çalışan bir simülasyonla göstermek.
 
-> **Mevcut aşama (7 Aralık 2026): ilk çalışan sürüm.** Java 17 + Maven ile CLI simülasyonu, 20 JUnit testi, UML diyagramları ve İngilizce tasarım dokümanı taslağı eklendi ([D-007, D-008](wiki/decisions.md)). Ekip incelemesi bekliyor. Asansör konusu depo adından hareketle çalışma konusu kabul edilmiştir; resmi konu bildirimi ayrıca doğrulanacaktır.
+> **Mevcut aşama (9 Aralık 2026)** — Java 17 CLI, İngilizce tasarım dokümanı ve beş UML diyagramı teslim öncesi denetimden geçti. Maven ile 74 test ve çalıştırılabilir JAR doğrulandı. İnsan ekip incelemesi, resmi konu teyidi, video ve ders sistemi teslimi açık. [Denetim raporu](wiki/project-review.md)
 
 ## Önce bunları oku
 
@@ -46,11 +46,11 @@ Geç teslim kabul edilmiyor. Güncel duyuru ve teslim saati ders sistemi üzerin
 5. İşe başlamadan görev ve dosya sahipliği belirlenir. Gereksinim/karar değişiklikleri aynı çalışma içinde wiki’ye işlenir.
 6. **LLMWiki ve ilgili Superpowers becerilerini kullanmak zorunludur.** Kullanım kanıtı çalışma kaydında ve PR’da belirtilir.
 
-GitHub korumaları henüz etkinleştirilmiş değildir. Bu belgeler tek başına push/merge yetkisini teknik olarak engellemez. [Ekip ve dal yönetimi](wiki/team-workflow.md), depo sahibinin uygulayacağı ayarları açıklar.
+GitHub dal korumalarının güncel durumu doğrulanmayı bekliyor. Geliştirici yetki sınırları ekip sözleşmesinde tanımlıdır. [Ekip ve dal yönetimi](wiki/team-workflow.md)
 
 ## Kurulum, derleme ve çalıştırma
 
-**Ön koşullar:** Java 17 veya üstü (`java -version`), Apache Maven 3.8+ (`mvn -version`).
+**Ön koşullar** — Java 17 veya üstü (`java -version`), Apache Maven 3.8+ (`mvn -version`). İlk Maven çalıştırması bağımlılıkları indirebilmek için ağ erişimi ister.
 
 ```powershell
 git clone https://github.com/furkantosun1607/ElevatorSystem-DP351.git
@@ -62,7 +62,7 @@ java -jar target/elevator-sim.jar
 java -jar target/elevator-sim.jar --floors 12 --elevators 4 --strategy leastbusy
 ```
 
-Komutlar Linux’ta OpenJDK 21 + Maven 3.9 ile doğrulandı (7 Aralık 2026); Windows’ta henüz denenmedi.
+Windows’ta Java 17.0.16 ve Maven 3.8.9 ile temiz paketleme, Maven 3.9.9 ile ayrıca test çalıştırması doğrulandı. Varsayılan bina 10 kat ve 3 asansördür. En küçük yapılandırma `--floors 2 --elevators 1`. Varsayılan strateji `nearest`; `--help` başlatma seçeneklerini gösterir.
 
 ### CLI komutları
 
@@ -70,18 +70,22 @@ Komutlar Linux’ta OpenJDK 21 + Maven 3.9 ile doğrulandı (7 Aralık 2026); Wi
 | --- | --- |
 | `call <kat> <up\|down>` | Kattaki çağrı düğmesine basar |
 | `go <asansör> <kat>` | Kabin içindeki kat düğmesine basar |
-| `step [n]` | Simülasyonu `n` tick ilerletir ve binayı çizer |
-| `run` | Tüm asansörler boşta kalana kadar çalıştırır |
+| `step [n]` | Simülasyonu sıfır veya daha fazla tick ilerletir ve binayı çizer. Varsayılan 1 |
+| `run` | İş bitince durur. 1.000 tick sınırında bekleyen kat çağrılarını ve aktif asansörleri bildirir |
 | `status` | Binayı çizer |
 | `strategy <nearest\|leastbusy\|energy>` | Atama algoritmasını çalışırken değiştirir |
 | `maintenance <asansör> <on\|off>` | Asansörü servis dışı alır / geri açar |
 | `log <on\|off>` | Olay satırlarını gösterir / gizler |
-| `stats` | Ortalama/en uzun bekleme ve gidilen kat sayısı |
-| `benchmark [çağrı] [seed]` | Aynı rastgele trafiği üç stratejiyle karşılaştırır |
-| `demo` | Tüm özellikleri gösteren hazır senaryo |
+| `stats` | Karşılanan kat çağrıları, ortalama/en uzun bekleme ve gidilen kat sayısı |
+| `benchmark [basış] [seed]` | Aynı düğme basışlarını üç stratejiyle oynatır. Basış sayısı pozitif olmalı. Varsayılanlar 60 ve 42 |
+| `demo` | Mevcut bina boyutuyla ayrı bir senaryoda çağrı, bakım, strateji değişimi ve istatistikleri gösterir |
 | `help`, `quit` | |
 
-Katlar `0`’dan (zemin), asansörler `1`’den numaralanır. 1 tick = asansör bir kat ilerler; kapı 2 tick açık kalır. Çizimde `↑ ↓ ■` hareketli/boştaki kabin, `O` açık kapı, `X` bakımdaki kabin, `·` kabinin duracağı kattır.
+Katlar `0`’dan (zemin), asansörler `1`’den numaralanır. Bir asansör tick başına en fazla bir kat ilerler. Kapı iki tick açık kalır ve aynı kattaki yeni bir durak isteği süreyi sıfırlar. Çizimde `↑ ↓ ■` yön veya boşta durumu, `O` açık kapı, `X` bakımdaki kabin, `·` kabinin duracağı kattır.
+
+Bakımda karşılanmamış kat çağrıları ilk basış zamanı korunarak başka bir asansöre aktarılır veya bekler. Kabine özgü karşılanmamış duraklar silinir. Tek asansörlü demo, sıraya alınan çağrıların asansör yeniden hizmete girdiğinde karşılandığını gösterir. Demo mevcut oturumun çağrılarını veya ayarlarını değiştirmeden çalışır.
+
+Benchmark satırında `merged + served + pending` toplamı girişteki basış sayısına eşittir. Aynı kat ve yön için açık çağrı varken tekrarlanan basış birleşir. Bekleme değerleri karşılanan çağrı başınadır ve 10.000 tick’lik son tamamlama sınırında bitmeyen satırlar `partial` olarak işaretlenir. Gidilen kat, hareket mesafesinin göstergesidir. [Ölçüm ve sınırlamalar](docs/DESIGN.md)
 
 UML kaynakları `docs/diagrams/*.puml`; PNG’leri yeniden üretmek için [PlantUML](https://plantuml.com): `java -jar plantuml.jar -tpng docs/diagrams/*.puml`.
 

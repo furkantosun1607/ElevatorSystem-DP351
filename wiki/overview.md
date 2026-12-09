@@ -6,17 +6,15 @@
 
 **[EKİP KURALI]** Depo adı `ElevatorSystem-DP351` olduğu için bu dokümantasyonda 10. seçenek çalışma konusu olarak alınmıştır. Temsilcinin resmi bildirim yapıp yapmadığı bilinmiyor; bu belge bildirim yerine geçmez.
 
-## Hedeflenen davranış
+## Simülasyon davranışı
 
-**[ÖNERİ]** Kullanıcı kat çağrısı oluşturur; simülasyon isteği uygun asansöre yönlendirir. Kullanıcı asansörlerin durumunu ve taleplerin sonucunu izleyebilir. Ayrı yönlendirme yaklaşımları aynı senaryoda karşılaştırılabilir. Bunlar [fonksiyonel kabul önerilerinde](requirements.md) detaylandırılmıştır; mevcut özellik değildir.
+Java 17 CLI’da kullanıcı kat veya kabin düğmesine basabilir, zamanı ilerletebilir, durumu ve taleplerin sonucunu izleyebilir. Üç strateji çalışırken değiştirilebilir. Benchmark aynı basış dizisinin üç stratejide nasıl sonuçlandığını gösterir. [Tasarım dokümanı](../docs/DESIGN.md)
 
-**[AÇIK]** Dil, CLI/GUI seçimi, kat ve asansör sayısı, zaman modeli, kabin içi hedef girişi, kapı davranışı, öncelik ve verim ölçütü henüz belirlenmedi. Kaynak belge bunlar için kesin değer vermiyor.
+Varsayılan bina 10 kat ve 3 kabindir. Bir kabin tick başına en fazla bir kat ilerler ve kapısı iki tick açık kalır. Bakım ve ölçüm davranışı D-010’da kayıtlıdır. **[AÇIK]** Q-04–07 için insan ekip onayı. [Kararlar](decisions.md)
 
 ## Bu aşamanın kapsamı
 
-**Güncelleme (7 Aralık 2026):** [D-007/D-008](decisions.md) ile Java CLI simülasyonu, testler, UML ve tasarım dokümanı taslağı eklendi. Aşağıdaki paragraf ilk dokümantasyon aşamasını anlatır.
-
-README, kaynak analizi, gereksinim listesi, desen değerlendirmesi, ekip kuralları, AI süreci, karar ve teslim kayıtları hazırlanır. Kullanıcının talebi gereği uygulama, iskelet ve bağımlılık oluşturulmaz. Sınıf adları ve mimari bu aşamada sabitlenmez.
+D-007/D-008 ile 7 Aralık’ta Java CLI, testler, UML ve tasarım dokümanı eklendi. 9 Aralık’ta kod denetlendi, regresyon testleri eklendi ve temiz Maven paketinden çalışan JAR doğrulandı. [Denetim raporu](project-review.md)
 
 ## İlk geliştirme kapsamına ilişkin öneri
 

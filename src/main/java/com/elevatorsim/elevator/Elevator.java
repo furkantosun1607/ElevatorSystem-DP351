@@ -4,11 +4,11 @@ import com.elevatorsim.controller.ElevatorMediator;
 import com.elevatorsim.model.Direction;
 import com.elevatorsim.observer.ElevatorObserver;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.TreeSet;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * A single elevator car.
@@ -23,7 +23,7 @@ public class Elevator {
     private final int minFloor;
     private final int maxFloor;
     private final TreeSet<Integer> stops = new TreeSet<>();
-    private final List<ElevatorObserver> observers = new ArrayList<>();
+    private final CopyOnWriteArrayList<ElevatorObserver> observers = new CopyOnWriteArrayList<>();
 
     private int currentFloor;
     private Direction direction = Direction.IDLE;
@@ -67,7 +67,7 @@ public class Elevator {
     // ----- Observer subject -----
 
     public void addObserver(ElevatorObserver observer) {
-        observers.add(observer);
+        observers.addIfAbsent(Objects.requireNonNull(observer));
     }
 
     public void removeObserver(ElevatorObserver observer) {
@@ -125,7 +125,7 @@ public class Elevator {
     }
 
     private int requireValidFloor(int floor) {
-        if (floor < minFloor || floor > maxFloor) {
+        if (!servesFloor(floor)) {
             throw new IllegalArgumentException(
                     "Floor " + floor + " is outside " + minFloor + ".." + maxFloor);
         }
@@ -144,6 +144,10 @@ public class Elevator {
 
     public int getCurrentFloor() {
         return currentFloor;
+    }
+
+    public boolean servesFloor(int floor) {
+        return floor >= minFloor && floor <= maxFloor;
     }
 
     public Direction getDirection() {

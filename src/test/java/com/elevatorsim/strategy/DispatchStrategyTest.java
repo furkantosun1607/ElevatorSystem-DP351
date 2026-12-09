@@ -73,4 +73,17 @@ class DispatchStrategyTest {
         }
         assertThrows(IllegalArgumentException.class, () -> DispatchStrategies.byName("random", 10));
     }
+
+    @Test
+    void nearestDoesNotPenaliseACarAlreadyAtTheCallFloor() {
+        Elevator atFloor = car(1, 5);
+        Elevator idle = car(2, 6);
+        TestSupport.controller(new NearestCarStrategy(10), atFloor, idle);
+        atFloor.addStop(9);
+        atFloor.tick();
+
+        var chosen = new NearestCarStrategy(10)
+                .selectElevator(new HallCall(5, Direction.DOWN), List.of(atFloor, idle));
+        assertSame(atFloor, chosen.orElseThrow());
+    }
 }

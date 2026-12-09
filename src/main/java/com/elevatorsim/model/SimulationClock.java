@@ -1,6 +1,6 @@
 package com.elevatorsim.model;
 
-/** Discrete simulation time. One tick = an elevator moves one floor. */
+/** Discrete simulation time. An elevator can move at most one floor per tick. */
 public class SimulationClock {
     private long now;
 

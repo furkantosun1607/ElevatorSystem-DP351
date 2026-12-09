@@ -7,12 +7,12 @@ public class MovingUpState extends AbstractElevatorState {
 
     @Override
     public void onTick(Elevator elevator) {
+        if (openDoorsAtStop(elevator)) {
+            return;
+        }
         elevator.moveOneFloor(Direction.UP);
-        if (elevator.stops().contains(elevator.getCurrentFloor())) {
-            elevator.changeState(new DoorsOpenState());
-            elevator.arriveAtCurrentFloor();
-        } else if (elevator.stops().higher(elevator.getCurrentFloor()) == null) {
-            continueOrIdle(elevator); // nothing left above (e.g. a stop was removed)
+        if (!openDoorsAtStop(elevator) && elevator.stops().higher(elevator.getCurrentFloor()) == null) {
+            continueOrIdle(elevator);
         }
     }
 
