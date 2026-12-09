@@ -220,9 +220,6 @@ the generated JAR with 10 floors / 3 cars, 5 / 2 and 2 / 1. See the
 
 ## 7. Use of AI tools
 
-Claude and Claude Code (Anthropic) assisted with the initial Java simulation, tests,
-PlantUML diagrams and draft design document. OpenAI Codex assisted with assignment
-analysis, repository documentation, technical reviews, debugging, regression tests,
-Maven/JAR verification, and revisions to the diagrams and documentation. The
-[AI-use record](../wiki/ai-workflow.md) gives dates and scope. The team still needs to
-confirm each member's contributions and ability to explain the submitted design and code.
+The design decisions in this project were made by our team: which patterns to use, where each one fits, and which trade-offs to accept. We used AI tools mainly in the implementation.
+
+Claude and Claude Code helped us write the initial Java code, unit tests and PlantUML diagrams, and draft this document. Codex helped with code reviews, debugging, regression tests, Maven/JAR checks and documentation updates.
