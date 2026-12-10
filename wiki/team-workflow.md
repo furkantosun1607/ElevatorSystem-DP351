@@ -42,9 +42,9 @@ Bu tablo ekibe dördüncü kişi eklemez; depo sorumlusu ve temsilci rolleri ü�
 
 ## GitHub korumalarının durumu
 
-**4 Aralık 2026: Uygulanmadı / doğrulanmadı.** Yerel depoda henüz commit yoktur; `main` adı vardır, uzak `main`/`dev` varlığı doğrulanmamıştır. Bu çalışmada dal oluşturulmadı, commit/push yapılmadı ve GitHub ayarı değiştirilmedi.
+**9 Aralık 2026** — `git fetch origin` ile uzak `main` ve `dev` referansları doğrulandı. Dal korumalarının, yetkilerin ve değerlendirici erişiminin güncel durumu açık.
 
-Depo sorumlusu, ilk dokümantasyon commit’ini ve uzak `main` ile `dev` dallarını hazırladıktan sonra aşağıdaki ayarları uygulamalıdır. Bu tek seferlik başlangıç, geliştiricilere `main` push yetkisi vermez.
+Depo sorumlusu aşağıdaki korumaların durumunu doğrular ve gerekiyorsa ayarları uygular.
 
 - `main` için PR zorunluluğu, en az bir bağımsız onay, yeni push sonrası eski onayların düşmesi ve yorumların çözülmesi şartı.
 - `main` ve `dev` için force push ve dal silmenin kapalı olması; `dev` üzerinde ortak doğrudan push akışını bozacak PR şartı konulmaması.
@@ -61,7 +61,9 @@ Doğrulama kaydı, ayarı uygulayan kişiyi/tarihi, aktif kuralları ve gelişti
 | Görev | Sahibi | İnceleyici | Kabul ölçütü | Durum |
 | --- | --- | --- | --- | --- |
 | DOC-01: Kaynak analizi, README, wiki ve kurallar | AI desteği; insan onayı bekliyor | Ekipten atanacak | Belgeler, doğru kaynaklar ve sağlam bağlantılar | Belgeler hazır; ekip incelemesi açık |
-| SETUP-01: İlk yayın, dev ve korumalar | Depo sorumlusu | Başka bir üye | Uzak dallar + ayar doğrulama kaydı | Açık; bu istekte uygulanmadı |
+| SETUP-01: İlk yayın, dev ve korumalar | Depo sorumlusu | Başka bir üye | Uzak dallar + ayar doğrulama kaydı | Dallar doğrulandı. Ayar kanıtı açık |
 | DEC-01: Üyeler, resmi konu ve teknoloji kararı | Ekip/temsilci | Üç üye | [Açık soruların](decisions.md) kaynağıyla kapanması | Açık |
+| AUDIT-01: Teslim öncesi denetim ve düzeltme | Kullanıcının açık talebiyle Codex desteği | Ekipten bağımsız üye atanacak | `src/`, Maven yapılandırması, README, DESIGN, UML ve ilgili wiki kayıtları. Önce yeniden üretim, ardından regresyon testleri, Maven/JAR ve belge doğrulaması | İnsan incelemesi bekliyor |
+| AUDIT-02: Observer bildirimi sırasında bakım | Kullanıcının açık talebiyle Codex desteği | Ekipten bağımsız üye atanacak | Hareket durumları, Observer sözleşmesi, odaklı test ve ilgili belgeler. Her iki yönde ve kapı açılışında yeniden üretim, Maven ve JAR doğrulaması | İnsan incelemesi bekliyor |
 
 İlgili sayfalar: [AI süreci](ai-workflow.md), [teslim](delivery.md), [günlük](log.md).

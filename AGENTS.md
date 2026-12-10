@@ -4,6 +4,8 @@ Bu depoda çalışan her AI asistanı bu dosyayı başlangıçta okumalıdır. P
 
 ## Şu anki kapsam
 
+**Güncelleme (7 Aralık 2026):** Kodlama ekip üyesi talebiyle başladı ([D-007](wiki/decisions.md)). Aşağıdaki "kod yazma" kısıtı D-001 dönemine aittir; artık Java/Maven kodu, testler ve UML `dev` dalında geliştirilebilir. Diğer kurallar (dev’e push, merge yasağı, wiki/günlük güncelleme) geçerlidir.
+
 Kullanıcı yalnızca README, wiki ve ekip çalışma kurallarını istemiştir. **Kod yazma, uygulama/proje iskeleti, boş kaynak klasörleri, bağımlılık kurulumu veya CI iş akışı ekleme.** Bunlar ileride açık bir kodlama talebi gelince ele alınabilir. Mevcut işi gerekçesiz genişletme; dil, framework, sınıf tasarımı ve kesin desen seçimini verilmiş karar gibi sunma.
 
 ## Her çalışma için zorunlu süreç

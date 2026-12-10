@@ -1,0 +1,33 @@
+@startuml seq-mediator
+title Mediator pattern - a hall call, and a broken car's call handed over
+skinparam shadowing false
+participant ":FloorPanel\n(floor 8)" as P
+participant ":ElevatorController\n<<ConcreteMediator>>" as C
+participant "E3 : Elevator" as E3
+participant "E1 : Elevator" as E1
+participant "registered DispatchListener" as L
+
+P -> C : hallCall(8, DOWN)
+C -> C : dispatch(call, createdAt)
+C -> L : onHallCallAssigned(call, E3)
+C -> E3 : addStop(8)
+C --> P : true (new call)
+note over P, E1 : The panel and the elevators never call each other.
+...
+E3 -> E3 : enterMaintenance()
+E3 -> E3 : clear cabin stops, enter MaintenanceState
+E3 -> C : elevatorOutOfService(E3)
+C -> C : move unfinished hall call to waiting\nwith original createdAt
+C -> C : dispatchWaiting()
+alt another car can serve
+  C -> L : onHallCallAssigned(call, E1)
+  C -> E1 : addStop(8)
+else unavailable
+  C -> L : onHallCallQueued(call)
+  note right of C : Keep the call and retry each tick.\nNotify again only on a later queue entry.
+end
+... after assignment to E1 and door opening ...
+E1 -> C : elevatorArrived(E1, 8)
+C -> C : remove matching assignments\nand compute waits
+C -> L : onHallCallServed(call, E1, wait)
+@enduml

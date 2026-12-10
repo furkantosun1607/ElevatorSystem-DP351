@@ -1,0 +1,39 @@
+@startuml seq-state
+title State pattern - an elevator travels to floor 2
+skinparam shadowing false
+participant "Controller" as C
+participant "E1 : Elevator\n<<Context>>" as E
+participant ":IdleState" as I
+participant ":MovingUpState" as U
+participant ":DoorsOpenState" as O
+
+C -> E : addStop(2)
+E -> I : addStop(E1, 2)
+I --> E : true
+== tick 1 ==
+C -> E : tick()
+E -> I : onTick(E1)
+I -> E : setDirection(UP)
+I -> E : changeState(new MovingUpState)
+== tick 2 / 3 ==
+C -> E : tick()
+E -> U : onTick(E1)
+note right of U : If a stop is already at the current floor,\nopen before moving. This example has\nno current-floor stop on either moving tick.
+U -> E : moveOneFloor(UP)   // floor 1
+C -> E : tick()
+E -> U : onTick(E1)
+U -> E : moveOneFloor(UP)   // floor 2, stop found
+U -> E : changeState(new DoorsOpenState)
+U -> E : arriveAtCurrentFloor()
+E -> C : elevatorArrived(E1, 2)
+== tick 4 ==
+C -> E : tick()
+E -> O : onTick(E1)
+O -> O : decrement timer to 1
+== tick 5 ==
+C -> E : tick()
+E -> O : onTick(E1)
+O -> O : decrement timer to 0
+O -> E : setDirection(IDLE)
+O -> E : changeState(new IdleState)   // no stops left
+@enduml

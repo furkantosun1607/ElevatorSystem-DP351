@@ -4,7 +4,7 @@
 
 Bir binadaki birden fazla asansörün kat taleplerini karşılamasını ve yönlendirilmesini konu alan dönem projesi. Amaç, tasarım desenlerini somut problemlere uygulamak ve seçimlerin gerekçelerini çalışan bir simülasyonla göstermek.
 
-> **Mevcut aşama: yalnızca dokümantasyon.** Uygulama kodu, proje iskeleti, bağımlılık veya çalıştırılabilir ürün henüz yoktur. Asansör konusu depo adından hareketle çalışma konusu kabul edilmiştir; resmi konu bildirimi ayrıca doğrulanacaktır.
+> **Mevcut aşama (9 Aralık 2026)** — Java 17 CLI, İngilizce tasarım dokümanı ve beş UML diyagramı teslim öncesi denetimden geçti. Maven ile 77 test ve çalıştırılabilir JAR doğrulandı. İnsan ekip incelemesi, resmi konu teyidi, video ve ders sistemi teslimi açık. [Denetim raporu](wiki/project-review.md)
 
 ## Önce bunları oku
 
@@ -46,18 +46,48 @@ Geç teslim kabul edilmiyor. Güncel duyuru ve teslim saati ders sistemi üzerin
 5. İşe başlamadan görev ve dosya sahipliği belirlenir. Gereksinim/karar değişiklikleri aynı çalışma içinde wiki’ye işlenir.
 6. **LLMWiki ve ilgili Superpowers becerilerini kullanmak zorunludur.** Kullanım kanıtı çalışma kaydında ve PR’da belirtilir.
 
-GitHub korumaları henüz etkinleştirilmiş değildir. Bu belgeler tek başına push/merge yetkisini teknik olarak engellemez. [Ekip ve dal yönetimi](wiki/team-workflow.md), depo sahibinin uygulayacağı ayarları açıklar.
+GitHub dal korumalarının güncel durumu doğrulanmayı bekliyor. Geliştirici yetki sınırları ekip sözleşmesinde tanımlıdır. [Ekip ve dal yönetimi](wiki/team-workflow.md)
 
 ## Kurulum, derleme ve çalıştırma
 
-Bu aşamada yalnızca belgeleri okumak için depoyu klonlamak yeterlidir:
+**Ön koşullar** — Java 17 veya üstü (`java -version`), Apache Maven 3.8+ (`mvn -version`). İlk Maven çalıştırması bağımlılıkları indirebilmek için ağ erişimi ister.
 
 ```powershell
 git clone https://github.com/furkantosun1607/ElevatorSystem-DP351.git
 cd ElevatorSystem-DP351
+git switch dev
+mvn clean package          # derler, testleri çalıştırır, target/elevator-sim.jar üretir
+mvn test                   # yalnız unit testler
+java -jar target/elevator-sim.jar
+java -jar target/elevator-sim.jar --floors 12 --elevators 4 --strategy leastbusy
 ```
 
-Programlama dili, sürümü, arayüz ve bağımlılıklar henüz seçilmedi. Bu nedenle kurulum/derleme/çalıştırma/test komutları henüz mevcut değildir. Kodlama ayrıca yetkilendirildiğinde ve teknoloji kararı kaydedildiğinde bu bölüm gerçek, temiz ortamda doğrulanmış komutlarla güncellenecektir.
+Windows’ta Java 17.0.16 ve Maven 3.8.9 ile temiz paketleme, Maven 3.9.9 ile ayrıca test çalıştırması doğrulandı. Varsayılan bina 10 kat ve 3 asansördür. En küçük yapılandırma `--floors 2 --elevators 1`. Varsayılan strateji `nearest`; `--help` başlatma seçeneklerini gösterir.
+
+### CLI komutları
+
+| Komut | Ne yapar |
+| --- | --- |
+| `call <kat> <up\|down>` | Kattaki çağrı düğmesine basar |
+| `go <asansör> <kat>` | Kabin içindeki kat düğmesine basar |
+| `step [n]` | Simülasyonu sıfır veya daha fazla tick ilerletir ve binayı çizer. Varsayılan 1 |
+| `run` | İş bitince durur. 1.000 tick sınırında bekleyen kat çağrılarını ve aktif asansörleri bildirir |
+| `status` | Binayı çizer |
+| `strategy <nearest\|leastbusy\|energy>` | Atama algoritmasını çalışırken değiştirir |
+| `maintenance <asansör> <on\|off>` | Asansörü servis dışı alır / geri açar |
+| `log <on\|off>` | Olay satırlarını gösterir / gizler |
+| `stats` | Karşılanan kat çağrıları, ortalama/en uzun bekleme ve gidilen kat sayısı |
+| `benchmark [basış] [seed]` | Aynı düğme basışlarını üç stratejiyle oynatır. Basış sayısı pozitif olmalı. Varsayılanlar 60 ve 42 |
+| `demo` | Mevcut bina boyutuyla ayrı bir senaryoda çağrı, bakım, strateji değişimi ve istatistikleri gösterir |
+| `help`, `quit` | |
+
+Katlar `0`’dan (zemin), asansörler `1`’den numaralanır. Bir asansör tick başına en fazla bir kat ilerler. Kapı iki tick açık kalır ve aynı kattaki yeni bir durak isteği süreyi sıfırlar. Çizimde `↑ ↓ ■` yön veya boşta durumu, `O` açık kapı, `X` bakımdaki kabin, `·` kabinin duracağı kattır.
+
+Bakımda karşılanmamış kat çağrıları ilk basış zamanı korunarak başka bir asansöre aktarılır veya bekler. Kabine özgü karşılanmamış duraklar silinir. Tek asansörlü demo, sıraya alınan çağrıların asansör yeniden hizmete girdiğinde karşılandığını gösterir. Demo mevcut oturumun çağrılarını veya ayarlarını değiştirmeden çalışır.
+
+Benchmark satırında `merged + served + pending` toplamı girişteki basış sayısına eşittir. Aynı kat ve yön için açık çağrı varken tekrarlanan basış birleşir. Bekleme değerleri karşılanan çağrı başınadır ve 10.000 tick’lik son tamamlama sınırında bitmeyen satırlar `partial` olarak işaretlenir. Gidilen kat, hareket mesafesinin göstergesidir. [Ölçüm ve sınırlamalar](docs/DESIGN.md)
+
+UML kaynakları `docs/diagrams/*.puml`; PNG’leri yeniden üretmek için [PlantUML](https://plantuml.com): `java -jar plantuml.jar -tpng docs/diagrams/*.puml`.
 
 ## Kapsam ve tasarım
 
@@ -67,4 +97,4 @@ PDF’nin 10. seçeneği birden çok asansör, kat talepleri ve verimli yönlend
 
 `README.md` giriş noktasıdır; `CONTRIBUTING.md` katkı sözleşmesini, `AGENTS.md` ajan talimatlarını içerir. `wiki/` proje bilgisini, kararları, görevleri ve çalışma kayıtlarını; `.github/pull_request_template.md` inceleme kontrol listesini barındırır. Ödevin değiştirilmemiş kopyası `wiki/sources/` altındadır.
 
-Kaynak kod veya boş uygulama klasörleri oluşturulmamıştır. Lisans seçimi yapılmamıştır; dış kaynak kullanımı ve atıflar [AI/akademik dürüstlük kurallarına](wiki/ai-workflow.md) göre kaydedilir.
+Uygulama `src/main/java/com/elevatorsim/` altındadır: `model/`, `elevator/` (State), `controller/` (Mediator), `strategy/` (Strategy), `observer/` (Observer), `building/`, `sim/` (CLI ve benchmark). Testler `src/test/java/`, İngilizce tasarım dokümanı [docs/DESIGN.md](docs/DESIGN.md), UML diyagramları `docs/diagrams/` altındadır. Lisans seçimi yapılmamıştır; dış kaynak kullanımı ve atıflar [AI/akademik dürüstlük kurallarına](wiki/ai-workflow.md) göre kaydedilir.

@@ -1,5 +1,7 @@
 # Teslim ve video kontrolü
 
+**9 Aralık 2026** — Temiz Maven paketleme, 77 test ve JAR ile demo doğrulandı. Tasarım dokümanı, beş UML görseli ve kayıtlı AI kullanımı güncel. Son ekip incelemesi, gerçek üye ve katkı bilgileri, video, değerlendirici erişimi ve teslim teyidi açık. [Denetim kanıtı](project-review.md)
+
 ## Resmi tarihler
 
 **[PDF, s. 1]** Konu seçimi: **12 Kasım 2026**; yalnız ekip temsilcisi bildirir. **[PDF, s. 2-3]** Kod, tasarım dokümanı ve YouTube bağlantısı: **10 Aralık 2026**. Geç teslim kabul edilmez. Kaynak [ödev PDF’sidir](sources/Design_Patterns-Term_Project-CSE351.pdf).
@@ -8,7 +10,7 @@ PDF kesin saat, saat dilimi veya ayrıntılı yükleme arayüzü belirtmiyor. Te
 
 ## Son teslim kontrol listesi
 
-Kutular şu an bilinçli olarak boştur; dokümantasyon başlangıcı teslimin tamamlandığı anlamına gelmez.
+Kutular nihai kabulü gösterir; teknik parçaların mevcut olması insan incelemesi, erişim ve teslim kontrollerinin yapıldığı anlamına gelmez.
 
 - [ ] Üç kişilik resmi grup, temsilci ve konu bildirimi doğrulandı. REQ-01/02.
 - [ ] Çalışan, düzenli, uygun açıklamalı kod GitHub bağlantısı veya ZIP ile hazır. Bağlantının değerlendirici erişimi kontrol edildi. REQ-11/13.
@@ -28,7 +30,7 @@ Kutular şu an bilinçli olarak boştur; dokümantasyon başlangıcı teslimin t
 
 ## Ekip içi takvim önerisi
 
-Aşağıdaki tarihler **[ÖNERİ]** niteliğindedir; resmi ara teslim veya onaylanmış iş planı değildir. Şu anki dokümantasyon isteği kodlamayı başlatmaz. Yeni geliştirme yetkisi ve ekip kararı gelirse kalan süreye göre tekrar değerlendirilir.
+Aşağıdaki tarihler 4 Aralık’ta kaydedilen **[ÖNERİ]** niteliğindeki ekip içi kontrol noktalarıdır. Güncel teknik durum üstteki denetim kaydında yer alır.
 
 | Tarih | Önerilen kontrol noktası |
 | --- | --- |
@@ -50,7 +52,7 @@ Demo girdileri ve beklenen sonuçlar önceden kaydedilir. Video bağlantısı fa
 | --- | --- |
 | Teslim edilen commit / sürüm | Henüz yok |
 | Erişilebilir depo bağlantısı veya ZIP | Henüz teslim doğrulanmadı |
-| Son tasarım dokümanı / UML bağlantıları | Henüz yok |
+| Son tasarım dokümanı / UML bağlantıları | Teknik aday mevcut. Ekip onayı açık. [DESIGN ve diyagramlar](../docs/DESIGN.md) |
 | YouTube unlisted bağlantısı, süre ve dil | Henüz yok |
 | Üç konuşmacı ve anlattıkları bölümler | Henüz kaydedilmedi |
 | Teslim eden, tarih/saat, ders sistemi teyidi | Henüz yok |

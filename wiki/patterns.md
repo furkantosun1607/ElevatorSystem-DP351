@@ -4,14 +4,16 @@ Kaynak: [ödev PDF’si](sources/Design_Patterns-Term_Project-CSE351.pdf), s. 2,
 
 **[PDF]** State, Mediator, Strategy ve Observer bu seçenek için önerilir. Toplam en az üç desen zorunludur; dördünün tamamı zorunlu değildir. Kullanılan her desenin gerekçesi, alternatifleri, maliyetleri, rolleri, gerçek sınıfları ve sequence diyagramı bulunmalıdır.
 
-**[ÖNERİ]** Dört adayın da aşağıdaki problemleri karşılayıp karşılamadığı değerlendirilsin. Henüz kesin seçim, sınıf tasarımı veya uygulanmış desen yoktur. Bu tablo kod iskeleti değildir; gerçek sınıf adları kodlama kararından sonra doldurulur.
+Dört desen D-008 kapsamında Java uygulamasında yer alıyor. Eşleme gerçek kodu gösteriyor. İnsan ekip incelemesi açık.
 
 | Aday desen | Problem ve olası katkı | Katılımcı rolleri | Gerçek sınıflar | Durum |
 | --- | --- | --- | --- | --- |
-| State | Asansör durumlarına göre izin verilen davranışları ayırmak | Context, State, ConcreteState | Henüz yok | Öneri |
-| Mediator | Asansörler ve çağrılar arasındaki koordinasyonu merkezileştirmek | Mediator, ConcreteMediator, Colleague | Henüz yok | Öneri |
-| Strategy | Yönlendirme algoritmasını değiştirip karşılaştırmak | Context, Strategy, ConcreteStrategy | Henüz yok | Öneri |
-| Observer | Durum değişikliklerini göstergelere bildirmek | Subject, Observer, ConcreteObserver | Henüz yok | Öneri |
+| State | Asansör durumlarına göre izin verilen davranışları ayırmak | Context, State, ConcreteState | `Elevator`; `ElevatorState`; `IdleState`, `MovingUpState`, `MovingDownState`, `DoorsOpenState`, `MaintenanceState` | Uygulandı (D-008), inceleme bekliyor |
+| Mediator | Asansörler ve çağrılar arasındaki koordinasyonu merkezileştirmek | Mediator, ConcreteMediator, Colleague | `ElevatorMediator`; `ElevatorController`; `FloorPanel`, `Elevator` | Uygulandı (D-008), inceleme bekliyor |
+| Strategy | Yönlendirme algoritmasını değiştirip karşılaştırmak | Context, Strategy, ConcreteStrategy | `ElevatorController`; `DispatchStrategy`; `NearestCarStrategy`, `LeastBusyStrategy`, `EnergySavingStrategy` | Uygulandı (D-008), inceleme bekliyor |
+| Observer | Durum değişikliklerini göstergelere bildirmek | Subject, Observer, ConcreteObserver | `Elevator`, `ElevatorController`; `ElevatorObserver`, `DispatchListener`; `FloorDisplay`, `ConsoleLogger`, `StatsCollector` | Uygulandı (D-008), inceleme bekliyor |
+
+**Güncelleme (7 Aralık 2026):** Gerçek sınıflar, trade-off açıklamaları, sınıf diyagramı ve dört sequence diyagramı [docs/DESIGN.md](../docs/DESIGN.md) ve `docs/diagrams/` içindedir. Aşağıdaki ön değerlendirme tarihsel kayıt olarak korunmuştur.
 
 ## Gerekçe ve alternatif ön değerlendirmesi
 
@@ -32,6 +34,6 @@ Kullanılmayan aday “kullanılmadı” gerekçesiyle kaydedilir. Yeni desen ek
 
 ## UML teslim koşulu
 
-Genel sınıf diyagramı tüm sistem yapısını göstermelidir. Her **kullanılan** desen için katılımcılar arasındaki gerçek mesajlaşmayı gösteren ayrı sequence diyagramı hazırlanmalıdır. Örneğin dört adayın tamamı kullanılırsa bir genel sınıf diyagramı ve dört sequence diyagramı gerekir. Henüz hiçbir diyagram hazırlanmadı; kodla uyuşmayan hayali sınıflar çizilmez.
+Genel sistem yapısı ve her desen için ayrı mesaj akışı beş UML diyagramıyla belgelenmiştir. 9 Aralık denetiminde kaynaklar güncel kodla karşılaştırıldı ve görseller yeniden üretildi. [Tasarım dokümanı](../docs/DESIGN.md)
 
 İlgili sayfalar: [Gereksinimler REQ-03/10](requirements.md), [karar kaydı](decisions.md), [teslim](delivery.md).

@@ -10,6 +10,7 @@ Ham kaynaklar değiştirilmez. Yeni sürüm ayrı kayıt alır; eski kaynak ve d
 | SRC-004 | [obra/superpowers](https://github.com/obra/superpowers), 4 Aralık 2026’da incelendi | Beceriler ve resmi kurulum kaynağı; bu oturumda yerel 7.0.1 beceri talimatları okundu |
 | SRC-005 | [GitHub: About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), 4 Aralık 2026’da incelendi | Koruma yetenekleri, hesap/plan sınırları; uzak ayarların etkin olduğuna dair kanıt değildir |
 | SRC-006 | Yerel `.git/config` ve salt okunur Git durum sorgusu, 4 Aralık 2026 | Origin adresi, ilk commit’in bulunmaması; uzaktaki dal/koruma durumu çıkarılmaz |
+| SRC-007 | Kullanıcının 9 Aralık 2026 teslim öncesi denetim talebi; iki AI incelemesinin bulguları; kod, Git ve test çıktıları | Başlangıç hipotezleri ve ayrı tekrar üretim kanıtı [denetim raporunda](../project-review.md) |
 
 ## PDF bütünlüğü
 
